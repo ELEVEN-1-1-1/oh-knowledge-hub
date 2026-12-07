@@ -108,10 +108,10 @@ RAG 库的内容按可信度分层标注，供 LLM 在缺乏确定答案时参�
                         └→ 可参考? → RAG 库（可信度标注）
 ```
 
-## ����ȫע������
 
-- �״β������޸�Ĭ�Ϲ���Ա�˺����루����Ĭ�� admin/admin123����ͨ���������� ADMIN_DEFAULT_PASSWORD ���ǣ�
-- SQL Server sa ����ͨ���������� SQLSERVER_PASSWORD ע�룬��ʹ��Ĭ��ֵ
-- JWT ǩ����Կ��oh.kb.jwt-secret���� AES ��Կ��LLM_CONFIG_KEY���������û�������������ʹ�ô����� fallback Ĭ��ֵ
-- ����Դ��ģ����Կ��ȫ��ͨ�������������ã���� application-dev.yml / application.yml
+## 部署安全注意事项
 
+- 首次部署请修改默认管理员账号密码（代码默认 admin/admin123，可通过环境变量 ADMIN_DEFAULT_PASSWORD 覆盖）
+- SQL Server sa 密码通过环境变量 SQLSERVER_PASSWORD 注入，勿使用默认值
+- JWT 签名密钥（oh.kb.jwt-secret）与 AES 密钥（LLM_CONFIG_KEY）必须配置环境变量，切勿使用代码内 fallback 默认值
+- 数据源、模型密钥等全部通过环境变量配置，详见 application-dev.yml / application.yml
