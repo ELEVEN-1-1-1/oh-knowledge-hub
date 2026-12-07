@@ -59,11 +59,18 @@
             <version>${mybatis-plus.version}</version>
         </dependency>
 
-        <!-- MySQL -->
+        <!-- MySQL（旧版数据源，SQL Server 重构后不再使用） -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
+        </dependency>
+
+        <!-- SQL Server -->
+        <dependency>
+            <groupId>com.microsoft.sqlserver</groupId>
+            <artifactId>mssql-jdbc</artifactId>
+            <version>12.8.1.jre11</version>
         </dependency>
 
         <!-- FAISS 向量检索（Windows 无 native 库，使用纯 Java SimpleVectorIndex 替代）

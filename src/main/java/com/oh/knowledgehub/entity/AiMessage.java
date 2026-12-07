@@ -18,7 +18,8 @@ public class AiMessage {
     /** 所属会话 */
     private Long sessionId;
 
-    /** 发送者：USER / ASSISTANT / SYSTEM */
+    /** 发送者：USER / ASSISTANT / SYSTEM；SQL Server 保留字，需方括号转义 */
+    @TableField("[role]")
     private String role;
 
     /** 消息全文 */
