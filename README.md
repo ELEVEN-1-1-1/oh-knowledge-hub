@@ -1,11 +1,32 @@
-# 伴生式研发知识中枢 v0.3
+# 伴生式研发知识中枢
 
 > **结构 + AI，低成本高效**
 >
 > 你搭骨架，AI 填血肉。你定边界，AI 做边界内的事。你写规则，AI 按规则执行。
 > LLM 只出现在不得不理解语义的时刻，其余链路都是结构化的代码逻辑。
 
-基于设计方案实现的 Spring Boot 后端项目。
+基于设计方案实现的 Spring Boot 后端项目。让每一次对话，都自动沉淀为可检索、可分级、可复用的知识资产。
+
+## 功能概览
+
+- **对话编排**：SSE 流式对话、思考链可视化、工具调用循环（健康查询 / 知识搜索 / 文件读取 / 截屏等）
+- **知识沉淀**：整编流水线（Slice → Extract → Rewrite → Route），对话自动提取为独立文档
+- **统一检索**：向量 + 图谱展开 + 可信度加权，本地 ONNX 向量化（数据不出本机）
+- **跨会话记忆**：滚动摘要 + 事实提取，AI 记得你上周说过什么
+- **双库分层**：Karpathy 库（可执行能力）/ RAG 库（可参考知识）
+- **扩展能力**：健康数据同步（华为 / Intervals.icu）、语音（TTS / Whisper）、Wikidata 查询、知识评分系统
+- **安全**：JWT 无状态认证，API Key AES 加密落库
+
+## 技术栈
+
+| 层 | 选型 |
+|---|---|
+| 后端 | Spring Boot 3.2.5 · Java 17 · MyBatis-Plus |
+| 数据库 | **SQL Server 2022**（Express 亦可） |
+| AI | Claude / DeepSeek（双模切换）· 本地 ONNX 向量模型（BGE-Small-ZH-v1.5） |
+| 存储 | SQL Server · FAISS 向量索引 · Neo4j 图谱（可选）· MinIO 对象存储 |
+| 安全 | Spring Security · JWT · AES |
+| 前端 | Vue 3 · Vite · Ant Design Vue（独立仓库） |
 
 ## 快速启动
 
@@ -13,82 +34,84 @@
 
 - JDK 17+
 - Maven 3.8+
-- (可选) Docker — 用于启动 Milvus / Neo4j / MinIO
+- SQL Server（2022 Express 即可），已创建数据库 `oh_knowledge_hub`
 
-### 方式一：直接启动（H2 内存数据库）
+### 启动步骤
+
+1. 配置环境变量（或直接修改 `src/main/resources/application-dev.yml`）：
+
+| 变量 | 说明 | 示例 |
+|---|---|---|
+| `SQLSERVER_PASSWORD` | sa 密码 | 你的密码 |
+| `DEEPSEEK_API_KEY` / `CLAUDE_API_KEY` | 模型 API Key | sk-xxx |
+| `LLM_CONFIG_KEY` | AES 密钥（API Key 加密） | 任意 32 字节字符串 |
+
+2. 启动（IDEA 运行 `OHKnowledgeHubApplication`，或命令行）：
 
 ```bash
-# 项目根目录下
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
+3. 首次启动自动执行 `db/schema.sql` 建表（幂等），并创建默认管理员账号
+
 启动后访问：
 - API: http://localhost:8080/api/v1
-- Swagger: http://localhost:8080/api/v1/swagger-ui.html
-- H2 Console: http://localhost:8080/api/v1/h2-console
+- 接口文档: http://localhost:8080/api/v1/doc.html （Knife4j）
+- Swagger 原生: http://localhost:8080/api/v1/swagger-ui.html
 
-### 方式二：双击 start.bat
-
-Windows 用户直接在项目根目录双击 `start.bat`。
+默认账号：`admin / admin123`（首次部署请修改）
 
 ## 项目结构
 
 ```
 oh-knowledge-hub/
 ├── src/main/java/com/oh/knowledgehub/
-│   ├── config/           # 配置类（Claude/Milvus/Neo4j/MinIO）
-│   ├── common/           # 通用 Result / 异常处理
-│   ├── enums/            # 8 个枚举
-│   ├── entity/           # 14 个数据实体
-│   ├── mapper/           # MyBatis-Plus Mapper
-│   ├── llm/              # Claude API 封装
-│   ├── workspace/        # v0.3 严格分流（Filter + AccessChecker + RetrievalGateway）
-│   ├── signal/           # v0.3 无感捕捉（SignalDetector + Hook + Scheduler）
-│   ├── diffuse/          # v0.3 扩散建议（三路召回 + SemanticReranker + SSE）
-│   ├── service/          # 核心业务（Chat/Curation/Embedding/Vault）
-│   │   └── curation/     # 整编流水线五步
-│   └── controller/       # 7 个 REST/SSE Controller
+│   ├── config/           # 装配层：配置映射 / 启动初始化 / ORM / 安全认证
+│   │   └── auth/         #   SecurityConfig / JwtUtil / JwtAuthenticationFilter
+│   ├── controller/       # 接口层：对话 / 知识库 / 图谱 / 健康 / 语音 / 评分等
+│   ├── service/          # 业务层
+│   │   ├── curation/     #   整编流水线：Slicer → Extractor → Rewriter → Router
+│   │   ├── search/       #   统一检索引擎：向量 + 图谱 + 可信度加权
+│   │   ├── memory/       #   跨会话记忆：滚动摘要 / 事实提取 / 文件编译
+│   │   ├── embedding/    #   本地 ONNX 向量化：Tokenizer / FlatVectorIndex
+│   │   ├── health/       #   健康数据：Intervals.icu 同步 / 日记提取 / 卡片生成
+│   │   ├── voice/        #   语音：TTS 合成 / Whisper 识别
+│   │   └── graph/        #   知识图谱：关联挂链 / 边回填
+│   ├── llm/              # AI 层：LlmClient 双模切换 / ToolAgent 工具循环
+│   ├── workspace/        # KbRetrievalGateway：唯一检索入口
+│   ├── signal/           # 记忆触发：异步总结与编译
+│   ├── entity/           # 数据库实体（MyBatis-Plus）
+│   ├── mapper/           # 数据访问（BaseMapper + 手写 SQL）
+│   └── enums/ dto/ common/  # 枚举 / 传输对象 / 统一响应
 ├── src/main/resources/
-│   ├── application.yml
-│   ├── application-dev.yml  # H2 内存数据库 profile
-│   ├── db/schema.sql        # MySQL 初始化 DDL
-│   └── prompts/             # 9 个 LLM Prompt 模板
+│   ├── application.yml / application-dev.yml
+│   ├── db/schema.sql     # SQL Server 建表脚本（幂等）
+│   └── prompts/          # LLM Prompt 模板
+├── models/               # 本地 ONNX 向量模型（bge-small-zh-v1.5，不入库）
 └── pom.xml
 ```
 
 ## 核心 API
 
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| POST | /ai/sessions | 创建对话会话 |
-| POST SSE | /ai/sessions/{id}/messages | 流式对话 |
-| POST | /kb/curate/{sessionId} | 触发整编流水线 |
-| GET | /kb/signals | 查看候选区信号 |
-| GET/POST | /kb/personal/docs | 个人库 CRUD |
-| GET | /kb/org/docs | 小组库浏览 |
-| GET/POST | /kb/workspaces | 工作区管理 |
-| POST | /kb/workspaces/{id}/bridge | 建立跨区桥 |
-| GET SSE | /kb/diffuse/realtime | 实时扩散建议 |
-
-## 测试
-
-```bash
-mvn test
-```
-
-CI 强制测试 `WorkspaceIsolationTest`：验证 STRICT 工作区之间数据严格隔离。
-
-## v0.3 核心特性
-
-1. **无感捕捉** — 对话旁路监听，SignalDetector (Haiku) 800ms 内判断是否含知识信号
-2. **严格分流** — X-Workspace-Id 头 → Filter → AccessChecker → Gateway 三重校验
-3. **扩散性建议** — 看 A 文档时 SSE 推送语义联想，首条 P95 < 800ms
+| 分组 | 路径 | 说明 |
+|---|---|---|
+| 认证 | `/auth` | 登录 / 注册，JWT 签发 |
+| 对话 | `/ai` | SSE 流式对话、会话管理 |
+| 个人库 | `/kb/personal` | 个人文档 CRUD、语义搜索、MD 导入 |
+| 小组库 | `/kb/org` | 共享文档浏览 |
+| 图谱 | `/kb/graph` | 知识图谱：关联、回填、可视化数据 |
+| 整编 | `/kb/curate` | 触发知识提取流水线 |
+| 健康 | `/health` | 每日健康数据查询 |
+| 记忆 | `/memory` | 记忆文件读写 |
+| 语音 | `/voice` | TTS / ASR |
+| 评分 | `/score` | 文档评分与权重优化 |
+| 系统 | `/config` `/prompt` `/profile` `/image` `/changelog` | 配置 / 提示词 / 档案 / 图片 / 日志 |
 
 ## 设计哲学
 
 ### 结构 + AI，低成本高效
 
-LLM 只做两件事：理解语义和生成内容。其余的一切——参数提取、路由分发、能力调用、数据校验——都由结构化的代码逻辑完成。
+LLM 只做两件事：理解语义、生成内容。参数提取、路由分发、能力调用、数据校验，全部由结构化代码完成。能写代码解决的，不调用模型。
 
 ### 双库分层
 
@@ -97,9 +120,6 @@ LLM 只做两件事：理解语义和生成内容。其余的一切——参数�
 | **Karpathy 库** | 可执行能力 | 可调用的 API/函数 | AI 直接调用，0 LLM 开销 |
 | **RAG 库** | 可参考知识 | 文档/Markdown | AI 阅读后理解引用 |
 
-Karpathy 库的内容经过人工验证、原子化拆分、互链关联，每条都是一个可执行的对外接口。
-RAG 库的内容按可信度分层标注，供 LLM 在缺乏确定答案时参考。
-
 ### 知识沉淀闭环
 
 ```
@@ -107,7 +127,6 @@ RAG 库的内容按可信度分层标注，供 LLM 在缺乏确定答案时参�
                         ├→ 可执行? → Karpathy 库（API 注册）
                         └→ 可参考? → RAG 库（可信度标注）
 ```
-
 
 ## 部署安全注意事项
 
