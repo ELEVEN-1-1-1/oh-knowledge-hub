@@ -3,7 +3,7 @@ spring:
     url: jdbc:sqlserver://localhost;instanceName=SQLEXPRESS;databaseName=oh_knowledge_hub;encrypt=true;trustServerCertificate=true
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
     username: sa
-    password: ${SQLSERVER_PASSWORD:123456}
+    password: ${SQLSERVER_PASSWORD:}
   sql:
     init:
       mode: always
