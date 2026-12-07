@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>OH Knowledge Hub · 工具调用层 UML 图集</title>
+<style>
+  :root{--accent:#537D96;--ochre:#9D5F4D;--green:#4A6B4A;--gray:#8F867B;
+        --paper:#F5EFE4;--card:#FBF7EE;--text:#2A2622;--muted:#6B6158;--border:#D8CFBE}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--text);
+       font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC',sans-serif}
+  .page{padding:26px 30px 34px;page-break-after:always}
+  .page:last-child{page-break-after:auto}
+  h1{font-size:19px;font-weight:600;margin:0 0 3px}
+  h2{font-size:15px;font-weight:600;margin:0 0 5px;border-left:3px solid var(--accent);padding-left:9px}
+  .sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+  .note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.75}
+  svg{width:100%;height:auto;display:block}
+  .cover{border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="cover">
+    <h1>OH Knowledge Hub · 工具调用层 UML 图集</h1>
+    <p class="sub">ToolAgent + ToolRouter + LlmClient.chatWithTools，依据 src/main/java/com/oh/knowledgehub 实际代码绘制</p>
+  </div>
+  <h2>图 1 · 用例图（工具调用层）</h2>
+  <p class="sub">3 个编排用例 + 5 个数据查询工具 + 4 个本地操作工具</p>
+<svg viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>工具调用层用例图</title>
+  <rect x="205" y="64" width="380" height="590" rx="6" fill="rgba(83,125,150,0.04)" stroke="#D8CFBE"/>
+  <text x="395" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">工具调用层（ToolAgent 编排）</text>
+  <rect x="214" y="70" width="362" height="132" rx="4" fill="rgba(83,125,150,0.05)"/>
+  <rect x="216" y="77" width="6" height="6" fill="#537D96"/>
+  <text x="228" y="85" font-size="12" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">编排</text>
+  <rect x="230" y="96" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="116" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T1  工具决策轮（chatWithTools）</text>
+  <rect x="230" y="132" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="152" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T2  执行工具并回灌结果</text>
+  <rect x="230" y="168" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="188" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T3  推送思考链（thought / tool_call）</text>
+  <rect x="214" y="230" width="362" height="204" rx="4" fill="rgba(74,107,74,0.05)"/>
+  <rect x="216" y="237" width="6" height="6" fill="#4A6B4A"/>
+  <text x="228" y="245" font-size="12" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">数据查询工具</text>
+  <rect x="230" y="256" width="330" height="32" rx="16" fill="rgba(74,107,74,0.09)" stroke="#4A6B4A"/>
+  <text x="246" y="276" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T4  get_today_health</text>
+  <rect x="230" y="292" width="330" height="32" rx="16" fill="rgba(74,107,74,0.09)" stroke="#4A6B4A"/>
+  <text x="246" y="312" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T5  get_weekly_health</text>
+  <rect x="230" y="328" width="330" height="32" rx="16" fill="rgba(74,107,74,0.09)" stroke="#4A6B4A"/>
+  <text x="246" y="348" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T6  get_health_card</text>
+  <rect x="230" y="364" width="330" height="32" rx="16" fill="rgba(74,107,74,0.09)" stroke="#4A6B4A"/>
+  <text x="246" y="384" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T7  get_plan_card</text>
+  <rect x="230" y="400" width="330" height="32" rx="16" fill="rgba(74,107,74,0.09)" stroke="#4A6B4A"/>
+  <text x="246" y="420" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T8  search_knowledge</text>
+  <rect x="214" y="462" width="362" height="168" rx="4" fill="rgba(157,95,77,0.05)"/>
+  <rect x="216" y="469" width="6" height="6" fill="#9D5F4D"/>
+  <text x="228" y="477" font-size="12" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">本地操作工具</text>
+  <rect x="230" y="488" width="330" height="32" rx="16" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="246" y="508" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T9  run_command（黑名单拦截）</text>
+  <rect x="230" y="524" width="330" height="32" rx="16" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="246" y="544" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T10  open_app（白名单校验）</text>
+  <rect x="230" y="560" width="330" height="32" rx="16" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="246" y="580" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T11  read_file（限工作区）</text>
+  <rect x="230" y="596" width="330" height="32" rx="16" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="246" y="616" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">T12  take_screenshot</text>
+  <line x1="175" y1="112" x2="175" y2="184" stroke="#8F867B"/>
+  <line x1="175" y1="112" x2="230" y2="112" stroke="#8F867B"/>
+  <line x1="175" y1="148" x2="230" y2="148" stroke="#8F867B"/>
+  <line x1="175" y1="184" x2="230" y2="184" stroke="#8F867B"/>
+  <line x1="100" y1="148" x2="175" y2="148" stroke="#8F867B"/>
+  <circle cx="78" cy="118" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="128" x2="78" y2="154" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="62" y1="140" x2="94" y2="140" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="154" x2="65" y2="174" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="154" x2="91" y2="174" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="78" y="196" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">用户</text>
+  <line x1="560" y1="112" x2="782" y2="150" stroke="#8F867B"/>
+  <line x1="560" y1="148" x2="782" y2="150" stroke="#8F867B"/>
+  <circle cx="800" cy="120" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="130" x2="800" y2="156" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="784" y1="142" x2="816" y2="142" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="156" x2="787" y2="176" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="156" x2="813" y2="176" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="800" y="196" text-anchor="middle" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">&#171;外部系统&#187;</text>
+  <text x="800" y="211" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">LLM 服务</text>
+  <text x="800" y="226" text-anchor="middle" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">产出 tool_calls</text>
+  <line x1="560" y1="272" x2="782" y2="380" stroke="#8F867B"/>
+  <line x1="560" y1="308" x2="782" y2="380" stroke="#8F867B"/>
+  <line x1="560" y1="344" x2="782" y2="380" stroke="#8F867B"/>
+  <line x1="560" y1="380" x2="782" y2="380" stroke="#8F867B"/>
+  <line x1="560" y1="416" x2="782" y2="380" stroke="#8F867B"/>
+  <circle cx="800" cy="350" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="360" x2="800" y2="386" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="784" y1="372" x2="816" y2="372" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="386" x2="787" y2="406" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="386" x2="813" y2="406" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="800" y="426" text-anchor="middle" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">&#171;外部系统&#187;</text>
+  <text x="800" y="441" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">数据存储</text>
+  <text x="800" y="456" text-anchor="middle" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">health_daily · 个人知识库</text>
+  <line x1="560" y1="504" x2="782" y2="570" stroke="#8F867B"/>
+  <line x1="560" y1="540" x2="782" y2="570" stroke="#8F867B"/>
+  <line x1="560" y1="576" x2="782" y2="570" stroke="#8F867B"/>
+  <line x1="560" y1="612" x2="782" y2="570" stroke="#8F867B"/>
+  <circle cx="800" cy="540" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="550" x2="800" y2="576" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="784" y1="562" x2="816" y2="562" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="576" x2="787" y2="596" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="576" x2="813" y2="596" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="800" y="616" text-anchor="middle" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">&#171;外部系统&#187;</text>
+  <text x="800" y="631" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">本地环境</text>
+  <text x="800" y="646" text-anchor="middle" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">OS / 工作区</text>
+</svg>
+</div>
+
+<div class="page">
+  <h2>图 2 · 活动图（工具调用主循环）</h2>
+  <p class="sub">从 ChatOrchestrator 进入步骤 8 到工具结果注入 enrichedContent</p>
+<svg viewBox="0 0 800 1340" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>工具调用主循环活动图</title>
+  <defs>
+    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#537D96"/>
+    </marker>
+  </defs>
+  <circle cx="360" cy="40" r="14" fill="#2A2622"/>
+  <line x1="360" y1="54" x2="360" y2="82" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="140" y="82" width="440" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="110" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">ChatOrchestrator 步骤 8：SSE 已开启</text>
+  <line x1="360" y1="128" x2="360" y2="158" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="140" y="158" width="440" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="186" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">发送 thought「🤔 正在分析中…」</text>
+  <line x1="360" y1="204" x2="360" y2="234" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="140" y="234" width="440" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="262" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">buildToolDefinitions()：组装 9 个工具</text>
+  <line x1="360" y1="280" x2="360" y2="310" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="110" y="310" width="500" height="56" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="336" text-anchor="middle" font-size="12" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">ToolAgent.handle(system, user, history, tools, userId, emitter)</text>
+  <text x="360" y="356" text-anchor="middle" font-size="12" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">buildMessages()：system 复用主 prompt + history + user</text>
+  <line x1="360" y1="366" x2="360" y2="396" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="140" y="396" width="440" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="424" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">chatWithTools(messages, tools)　非流式</text>
+  <line x1="360" y1="442" x2="360" y2="472" stroke="#537D96" marker-end="url(#ah2)"/>
+  <polygon points="360,472 480,514 360,556 240,514" fill="#FBF7EE" stroke="#9D5F4D"/>
+  <text x="360" y="509" text-anchor="middle" font-size="12" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">finish_reason</text>
+  <text x="360" y="526" text-anchor="middle" font-size="12" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">== tool_calls ?</text>
+  <line x1="480" y1="514" x2="610" y2="514" stroke="#9D5F4D"/>
+  <line x1="610" y1="514" x2="610" y2="880" stroke="#9D5F4D"/>
+  <line x1="610" y1="880" x2="364" y2="880" stroke="#9D5F4D" marker-end="url(#ah2)"/>
+  <text x="492" y="506" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">否</text>
+  <line x1="360" y1="556" x2="360" y2="588" stroke="#537D96" marker-end="url(#ah2)"/>
+  <text x="372" y="580" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">是</text>
+  <rect x="140" y="588" width="440" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="616" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">sendThought(🔧) + sendToolCall(name)</text>
+  <line x1="360" y1="634" x2="360" y2="664" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="110" y="664" width="500" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="692" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">ToolRouter.execute(name, args, userId)</text>
+  <line x1="360" y1="710" x2="360" y2="740" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="140" y="740" width="440" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="768" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">成功推 ✔ / 失败推 ✘，结果追加到 messages</text>
+  <line x1="360" y1="786" x2="360" y2="816" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="140" y="816" width="440" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="844" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">iterations++</text>
+  <line x1="140" y1="839" x2="70" y2="839" stroke="#537D96"/>
+  <line x1="70" y1="839" x2="70" y2="460" stroke="#537D96"/>
+  <line x1="70" y1="460" x2="356" y2="460" stroke="#537D96" marker-end="url(#ah2)"/>
+  <text x="78" y="652" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">下一轮</text>
+  <line x1="360" y1="862" x2="360" y2="910" stroke="#537D96" marker-end="url(#ah2)"/>
+  <polygon points="360,910 470,948 360,986 250,948" fill="#FBF7EE" stroke="#9D5F4D"/>
+  <text x="360" y="948" text-anchor="middle" font-size="12" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">anyToolCalled ?</text>
+  <line x1="360" y1="986" x2="360" y2="1010" stroke="#537D96" marker-end="url(#ah2)"/>
+  <text x="372" y="1004" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">是</text>
+  <rect x="170" y="1010" width="380" height="52" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="1041" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">汇总所有 tool 结果，返回字符串</text>
+  <line x1="470" y1="948" x2="520" y2="948" stroke="#9D5F4D" marker-end="url(#ah2)"/>
+  <text x="482" y="940" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">否</text>
+  <rect x="520" y="922" width="240" height="52" rx="4" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="640" y="953" text-anchor="middle" font-size="12" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">✨ 无需工具，直接回复</text>
+  <line x1="640" y1="974" x2="640" y2="1100" stroke="#9D5F4D"/>
+  <line x1="640" y1="1100" x2="364" y2="1100" stroke="#9D5F4D" marker-end="url(#ah2)"/>
+  <line x1="360" y1="1062" x2="360" y2="1124" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="140" y="1124" width="440" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="1152" text-anchor="middle" font-size="13" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">sendThinkingEnd(steps, duration)</text>
+  <line x1="360" y1="1170" x2="360" y2="1200" stroke="#537D96" marker-end="url(#ah2)"/>
+  <rect x="110" y="1200" width="500" height="52" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="360" y="1224" text-anchor="middle" font-size="12" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">返回 toolResult，注入 enrichedContent</text>
+  <text x="360" y="1242" text-anchor="middle" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">「[系统通过工具查询到以下数据]」</text>
+  <line x1="360" y1="1252" x2="360" y2="1284" stroke="#537D96" marker-end="url(#ah2)"/>
+  <circle cx="360" cy="1300" r="16" fill="none" stroke="#2A2622" stroke-width="2"/>
+  <circle cx="360" cy="1300" r="9" fill="#2A2622"/>
+</svg>
+<p class="note">循环最多 5 轮（MAX_ITERATIONS）。注意：工具决策轮是独立的非流式请求，主回答才走 SSE 流式；两个“否”分支都只是跳出循环，不报错。</p>
+</div>
+
+<div class="page">
+  <h2>图 3 · 类图（工具调用层）</h2>
+  <p class="sub">编排 → 协议 → 执行 → 依赖</p>
+<svg viewBox="0 0 1020 700" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>工具调用层类图</title>
+  <defs>
+    <marker id="dep2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#8F867B" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <line x1="30" y1="30" x2="80" y2="30" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <text x="88" y="34" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">&#171;uses&#187; 依赖</text>
+  <text x="30" y="50" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">编排层</text>
+  <text x="340" y="50" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">协议 / 客户端</text>
+  <text x="650" y="50" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">执行依赖</text>
+  <rect x="30" y="56" width="260" height="84" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="42" y="78" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;service&#187; ChatOrchestrator</text>
+  <text x="42" y="98" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- toolAgent: ToolAgent</text>
+  <text x="42" y="116" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">+ streamChat()</text>
+  <rect x="30" y="190" width="260" height="200" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="42" y="214" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; ToolAgent</text>
+  <text x="42" y="236" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- llmClient: LlmClient</text>
+  <text x="42" y="254" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- toolRouter: ToolRouter</text>
+  <text x="42" y="272" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- MAX_ITERATIONS = 5</text>
+  <text x="42" y="294" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">+ handle(sys, user, hist, tools, uid, emitter)</text>
+  <text x="42" y="312" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- buildMessages()</text>
+  <text x="42" y="330" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- sendThought() / sendToolCall()</text>
+  <text x="42" y="348" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- sendThinkingEnd()</text>
+  <rect x="30" y="430" width="260" height="210" rx="2" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="42" y="452" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; ToolRouter</text>
+  <text x="42" y="470" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- healthDailyMapper / docMapper</text>
+  <text x="42" y="486" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- kbGateway</text>
+  <text x="42" y="504" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">+ execute(name, args, userId): String</text>
+  <line x1="42" y1="514" x2="278" y2="514" stroke="#D8CFBE"/>
+  <text x="42" y="532" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">9 个工具分支（switch）：</text>
+  <text x="42" y="550" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">get_today_health · get_weekly_health</text>
+  <text x="42" y="566" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">get_health_card · get_plan_card</text>
+  <text x="42" y="582" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">search_knowledge</text>
+  <text x="42" y="598" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">run_command · open_app</text>
+  <text x="42" y="614" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">read_file · take_screenshot</text>
+  <rect x="340" y="56" width="250" height="84" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="352" y="78" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; LlmClient</text>
+  <text x="352" y="98" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">+ chatWithTools(msgs, tools)</text>
+  <text x="352" y="116" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">+ getChatModel()</text>
+  <rect x="340" y="190" width="250" height="84" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="352" y="212" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;record&#187; ToolDefinition</text>
+  <text x="352" y="232" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">+ name / description</text>
+  <text x="352" y="250" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">+ parameters: JsonNode</text>
+  <rect x="340" y="310" width="250" height="64" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="352" y="332" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;framework&#187; SseEmitter</text>
+  <text x="352" y="352" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">+ send(event)</text>
+  <rect x="650" y="430" width="330" height="44" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="662" y="457" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">HealthDailyMapper（健康日数据）</text>
+  <rect x="650" y="490" width="330" height="44" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="662" y="517" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">KbPersonalDocMapper（健康/行程卡）</text>
+  <rect x="650" y="550" width="330" height="44" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="662" y="577" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">KbRetrievalGateway（个人知识库检索）</text>
+  <rect x="650" y="610" width="330" height="44" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="662" y="637" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">java.awt.Robot / ImageIO（截屏）</text>
+  <line x1="160" y1="140" x2="160" y2="186" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="290" y1="80" x2="340" y2="220" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="290" y1="220" x2="340" y2="98" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="290" y1="260" x2="340" y2="230" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="290" y1="300" x2="340" y2="342" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="160" y1="390" x2="160" y2="426" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="290" y1="452" x2="650" y2="452" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="290" y1="512" x2="650" y2="512" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="290" y1="572" x2="650" y2="572" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+  <line x1="290" y1="632" x2="650" y2="632" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep2)"/>
+</svg>
+<p class="note">工具轮是“先查后答”两段式：ToolAgent 先跑非流式决策轮，拿到 tool_calls 就执行并把结果回灌，最多 5 轮；拿到最终文本后才交给 streamChatWithReasoning 流式输出。工具集硬编码在 ChatOrchestrator.buildToolDefinitions()，没有注册表、没有插件式扩展，新增工具需要同时改这里和 ToolRouter 的 switch。</p>
+</div>
+
+</body>
+</html>

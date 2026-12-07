@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>OH Knowledge Hub 后端 UML 图集</title>
+<style>
+  :root{--accent:#537D96;--ochre:#9D5F4D;--green:#4A6B4A;--gray:#8F867B;
+        --paper:#F5EFE4;--card:#FBF7EE;--text:#2A2622;--muted:#6B6158;--border:#D8CFBE}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--text);
+       font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC',sans-serif}
+  .page{padding:26px 30px 34px;page-break-after:always}
+  .page:last-child{page-break-after:auto}
+  h1{font-size:19px;font-weight:600;margin:0 0 3px}
+  h2{font-size:15px;font-weight:600;margin:0 0 5px;border-left:3px solid var(--accent);padding-left:9px}
+  .sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+  .note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.75}
+  svg{width:100%;height:auto;display:block}
+  .cover{border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="cover">
+    <h1>OH Knowledge Hub · 后端 UML 图集</h1>
+    <p class="sub">Spring Boot 3.2.5 · Java 17 · MyBatis-Plus · MySQL / Milvus / Neo4j / MinIO，依据 src/main/java/com/oh/knowledgehub 实际代码绘制</p>
+  </div>
+  <h2>图 1 · 用例图</h2>
+  <p class="sub">参与者与系统边界，共 18 个用例</p>
+<svg viewBox="0 0 900 980" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>后端用例图</title>
+  <rect x="205" y="64" width="380" height="894" rx="6" fill="rgba(83,125,150,0.04)" stroke="#D8CFBE"/>
+  <text x="395" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#2A2622">OH Knowledge Hub 后端系统</text>
+  <rect x="214" y="70" width="362" height="132" rx="4" fill="rgba(83,125,150,0.05)"/>
+  <rect x="216" y="77" width="6" height="6" fill="#537D96"/>
+  <text x="228" y="85" font-size="12" fill="#4A433C">账户与配置</text>
+  <rect x="230" y="96" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="116" font-size="13" fill="#2A2622">U1  注册 / 登录</text>
+  <rect x="230" y="132" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="152" font-size="13" fill="#2A2622">U2  配置模型与人格 prompt</text>
+  <rect x="230" y="168" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="188" font-size="13" fill="#2A2622">U3  管理个人资料</text>
+  <rect x="214" y="218" width="362" height="168" rx="4" fill="rgba(83,125,150,0.05)"/>
+  <rect x="216" y="225" width="6" height="6" fill="#537D96"/>
+  <text x="228" y="233" font-size="12" fill="#4A433C">对话与多模态</text>
+  <rect x="230" y="244" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="264" font-size="13" fill="#2A2622">U4  流式对话（RAG 检索增强）</text>
+  <rect x="230" y="280" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="300" font-size="13" fill="#2A2622">U5  图片理解（视觉描述）</text>
+  <rect x="230" y="316" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="336" font-size="13" fill="#2A2622">U6  语音识别 / 合成</text>
+  <rect x="230" y="352" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="372" font-size="13" fill="#2A2622">U7  管理会话历史</text>
+  <rect x="214" y="402" width="362" height="168" rx="4" fill="rgba(83,125,150,0.05)"/>
+  <rect x="216" y="409" width="6" height="6" fill="#537D96"/>
+  <text x="228" y="417" font-size="12" fill="#4A433C">知识库</text>
+  <rect x="230" y="428" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="448" font-size="13" fill="#2A2622">U8  管理个人知识文档</text>
+  <rect x="230" y="464" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="484" font-size="13" fill="#2A2622">U9  浏览组织知识库</text>
+  <rect x="230" y="500" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="520" font-size="13" fill="#2A2622">U10  管理自由区文件</text>
+  <rect x="230" y="536" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="556" font-size="13" fill="#2A2622">U11  知识整编与评分</text>
+  <rect x="214" y="586" width="362" height="132" rx="4" fill="rgba(83,125,150,0.05)"/>
+  <rect x="216" y="593" width="6" height="6" fill="#537D96"/>
+  <text x="228" y="601" font-size="12" fill="#4A433C">图谱 · 检索 · 记忆</text>
+  <rect x="230" y="612" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="632" font-size="13" fill="#2A2622">U12  浏览 / 维护知识图谱</text>
+  <rect x="230" y="648" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="668" font-size="13" fill="#2A2622">U13  管理跨会话记忆</text>
+  <rect x="230" y="684" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="704" font-size="13" fill="#2A2622">U14  Wikidata 实体增强</text>
+  <rect x="214" y="734" width="362" height="96" rx="4" fill="rgba(83,125,150,0.05)"/>
+  <rect x="216" y="741" width="6" height="6" fill="#537D96"/>
+  <text x="228" y="749" font-size="12" fill="#4A433C">健康数据</text>
+  <rect x="230" y="760" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="780" font-size="13" fill="#2A2622">U15  查看 / 导入健康数据</text>
+  <rect x="230" y="796" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="816" font-size="13" fill="#2A2622">U16  生成健康计划卡</text>
+  <rect x="214" y="846" width="362" height="96" rx="4" fill="rgba(83,125,150,0.05)"/>
+  <rect x="216" y="853" width="6" height="6" fill="#537D96"/>
+  <text x="228" y="861" font-size="12" fill="#4A433C">系统运维</text>
+  <rect x="230" y="872" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="892" font-size="13" fill="#2A2622">U17  记录系统变更</text>
+  <rect x="230" y="908" width="330" height="32" rx="16" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="246" y="928" font-size="13" fill="#2A2622">U18  系统健康监测</text>
+  <line x1="175" y1="112" x2="175" y2="924" stroke="#8F867B"/>
+  <line x1="175" y1="112" x2="230" y2="112" stroke="#8F867B"/>
+  <line x1="175" y1="148" x2="230" y2="148" stroke="#8F867B"/>
+  <line x1="175" y1="184" x2="230" y2="184" stroke="#8F867B"/>
+  <line x1="175" y1="260" x2="230" y2="260" stroke="#8F867B"/>
+  <line x1="175" y1="296" x2="230" y2="296" stroke="#8F867B"/>
+  <line x1="175" y1="332" x2="230" y2="332" stroke="#8F867B"/>
+  <line x1="175" y1="368" x2="230" y2="368" stroke="#8F867B"/>
+  <line x1="175" y1="444" x2="230" y2="444" stroke="#8F867B"/>
+  <line x1="175" y1="480" x2="230" y2="480" stroke="#8F867B"/>
+  <line x1="175" y1="516" x2="230" y2="516" stroke="#8F867B"/>
+  <line x1="175" y1="552" x2="230" y2="552" stroke="#8F867B"/>
+  <line x1="175" y1="628" x2="230" y2="628" stroke="#8F867B"/>
+  <line x1="175" y1="664" x2="230" y2="664" stroke="#8F867B"/>
+  <line x1="175" y1="700" x2="230" y2="700" stroke="#8F867B"/>
+  <line x1="175" y1="776" x2="230" y2="776" stroke="#8F867B"/>
+  <line x1="175" y1="812" x2="230" y2="812" stroke="#8F867B"/>
+  <line x1="175" y1="888" x2="230" y2="888" stroke="#8F867B"/>
+  <line x1="175" y1="924" x2="230" y2="924" stroke="#8F867B"/>
+  <line x1="100" y1="500" x2="175" y2="500" stroke="#8F867B"/>
+  <circle cx="78" cy="470" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="480" x2="78" y2="506" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="62" y1="492" x2="94" y2="492" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="506" x2="65" y2="526" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="506" x2="91" y2="526" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="78" y="550" text-anchor="middle" font-size="13" fill="#2A2622">用户</text>
+  <line x1="78" y1="608" x2="78" y2="572" stroke="#8F867B" stroke-dasharray="4 3"/>
+  <path d="M 78 562 L 72 572 L 84 572 Z" fill="#FBF7EE" stroke="#8F867B"/>
+  <circle cx="78" cy="620" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="630" x2="78" y2="656" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="62" y1="642" x2="94" y2="642" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="656" x2="65" y2="676" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="78" y1="656" x2="91" y2="676" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="78" y="700" text-anchor="middle" font-size="13" fill="#2A2622">管理员</text>
+  <line x1="560" y1="260" x2="782" y2="360" stroke="#8F867B"/>
+  <line x1="560" y1="296" x2="782" y2="360" stroke="#8F867B"/>
+  <line x1="560" y1="552" x2="782" y2="360" stroke="#8F867B"/>
+  <circle cx="800" cy="330" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="340" x2="800" y2="366" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="784" y1="352" x2="816" y2="352" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="366" x2="787" y2="386" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="366" x2="813" y2="386" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="800" y="404" text-anchor="middle" font-size="11" fill="#6B6158">&#171;外部系统&#187;</text>
+  <text x="800" y="419" text-anchor="middle" font-size="13" fill="#2A2622">LLM 服务</text>
+  <text x="800" y="433" text-anchor="middle" font-size="11" fill="#6B6158">DeepSeek · Claude</text>
+  <text x="800" y="447" text-anchor="middle" font-size="11" fill="#6B6158">OpenAI 兼容</text>
+  <line x1="560" y1="260" x2="782" y2="490" stroke="#8F867B"/>
+  <line x1="560" y1="444" x2="782" y2="490" stroke="#8F867B"/>
+  <line x1="560" y1="628" x2="782" y2="490" stroke="#8F867B"/>
+  <circle cx="800" cy="460" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="470" x2="800" y2="496" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="784" y1="482" x2="816" y2="482" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="496" x2="787" y2="516" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="496" x2="813" y2="516" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="800" y="534" text-anchor="middle" font-size="11" fill="#6B6158">&#171;外部系统&#187;</text>
+  <text x="800" y="549" text-anchor="middle" font-size="13" fill="#2A2622">存储与检索</text>
+  <text x="800" y="563" text-anchor="middle" font-size="11" fill="#6B6158">MySQL · Milvus</text>
+  <text x="800" y="577" text-anchor="middle" font-size="11" fill="#6B6158">Neo4j · MinIO</text>
+  <line x1="560" y1="700" x2="782" y2="700" stroke="#8F867B"/>
+  <circle cx="800" cy="670" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="680" x2="800" y2="706" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="784" y1="692" x2="816" y2="692" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="706" x2="787" y2="726" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="706" x2="813" y2="726" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="800" y="744" text-anchor="middle" font-size="11" fill="#6B6158">&#171;外部系统&#187;</text>
+  <text x="800" y="759" text-anchor="middle" font-size="13" fill="#2A2622">Wikidata</text>
+  <line x1="560" y1="776" x2="782" y2="790" stroke="#8F867B"/>
+  <circle cx="800" cy="760" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="770" x2="800" y2="796" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="784" y1="782" x2="816" y2="782" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="796" x2="787" y2="816" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="796" x2="813" y2="816" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="800" y="834" text-anchor="middle" font-size="11" fill="#6B6158">&#171;外部系统&#187;</text>
+  <text x="800" y="849" text-anchor="middle" font-size="13" fill="#2A2622">华为健康</text>
+  <text x="800" y="863" text-anchor="middle" font-size="11" fill="#6B6158">Health Kit / Intervals.icu</text>
+  <line x1="560" y1="664" x2="782" y2="910" stroke="#8F867B"/>
+  <line x1="560" y1="812" x2="782" y2="910" stroke="#8F867B"/>
+  <line x1="560" y1="924" x2="782" y2="910" stroke="#8F867B"/>
+  <circle cx="800" cy="880" r="10" fill="none" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="890" x2="800" y2="916" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="784" y1="902" x2="816" y2="902" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="916" x2="787" y2="936" stroke="#2A2622" stroke-width="1.5"/>
+  <line x1="800" y1="916" x2="813" y2="936" stroke="#2A2622" stroke-width="1.5"/>
+  <text x="800" y="954" text-anchor="middle" font-size="11" fill="#6B6158">&#171;定时器&#187;</text>
+  <text x="800" y="969" text-anchor="middle" font-size="13" fill="#2A2622">定时调度器</text>
+</svg>
+</div>
+
+<div class="page">
+  <h2>图 2 · 活动图（主对话链路）</h2>
+  <p class="sub">从用户输入到知识沉淀的完整流程</p>
+<svg viewBox="0 0 700 1215" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>主对话链路活动图</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#537D96"/>
+    </marker>
+  </defs>
+  <circle cx="350" cy="45" r="15" fill="#2A2622"/>
+  <line x1="350" y1="60" x2="350" y2="88" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="140" y="88" width="420" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="116" text-anchor="middle" font-size="13" fill="#2A2622">用户输入消息（可选附图）</text>
+  <line x1="350" y1="134" x2="350" y2="166" stroke="#537D96" marker-end="url(#ah)"/>
+  <polygon points="350,166 455,206 350,246 245,206" fill="#FBF7EE" stroke="#9D5F4D"/>
+  <text x="350" y="211" text-anchor="middle" font-size="13" fill="#2A2622">含图片？</text>
+  <line x1="245" y1="206" x2="200" y2="206" stroke="#9D5F4D"/>
+  <rect x="30" y="183" width="170" height="46" rx="4" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="115" y="202" text-anchor="middle" font-size="12" fill="#2A2622">LlmClient</text>
+  <text x="115" y="218" text-anchor="middle" font-size="12" fill="#2A2622">生成图片描述</text>
+  <line x1="115" y1="229" x2="115" y2="290" stroke="#9D5F4D"/>
+  <line x1="115" y1="290" x2="350" y2="290" stroke="#9D5F4D" marker-end="url(#ah)"/>
+  <line x1="350" y1="246" x2="350" y2="290" stroke="#537D96" marker-end="url(#ah)"/>
+  <text x="272" y="199" font-size="11" fill="#6B6158">是</text>
+  <text x="360" y="274" font-size="11" fill="#6B6158">否</text>
+  <line x1="350" y1="290" x2="350" y2="320" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="140" y="320" width="420" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="348" text-anchor="middle" font-size="13" fill="#2A2622">ConversationStore 保存用户消息</text>
+  <line x1="350" y1="366" x2="350" y2="398" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="90" y="398" width="520" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="426" text-anchor="middle" font-size="12" fill="#2A2622">KbRetrievalGateway 三路召回（向量·图谱·全文）</text>
+  <line x1="350" y1="444" x2="350" y2="476" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="90" y="476" width="520" height="56" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="509" text-anchor="middle" font-size="12" fill="#2A2622">组装上下文：系统 prompt + profile + RAG + 记忆 + 摘要 + 近 N 轮</text>
+  <line x1="350" y1="532" x2="350" y2="564" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="140" y="564" width="420" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="592" text-anchor="middle" font-size="13" fill="#2A2622">LlmClient 流式生成</text>
+  <line x1="350" y1="610" x2="350" y2="642" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="140" y="642" width="420" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="670" text-anchor="middle" font-size="13" fill="#2A2622">SSE 推送 token 到前端</text>
+  <line x1="350" y1="688" x2="350" y2="720" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="140" y="720" width="420" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="748" text-anchor="middle" font-size="13" fill="#2A2622">助手消息入库</text>
+  <line x1="350" y1="766" x2="350" y2="798" stroke="#537D96" marker-end="url(#ah)"/>
+  <polygon points="350,798 480,838 350,878 220,838" fill="#FBF7EE" stroke="#9D5F4D"/>
+  <text x="350" y="833" text-anchor="middle" font-size="12" fill="#2A2622">后台信号检测</text>
+  <text x="350" y="850" text-anchor="middle" font-size="12" fill="#2A2622">值得沉淀？</text>
+  <line x1="350" y1="878" x2="350" y2="910" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="90" y="910" width="520" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="938" text-anchor="middle" font-size="12" fill="#2A2622">CurationPipeline：Router → Slicer → Extractor → Rewriter</text>
+  <line x1="350" y1="956" x2="350" y2="988" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="140" y="988" width="420" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="1016" text-anchor="middle" font-size="13" fill="#2A2622">写入个人知识库 + 向量化</text>
+  <line x1="350" y1="1034" x2="350" y2="1066" stroke="#537D96" marker-end="url(#ah)"/>
+  <line x1="480" y1="838" x2="620" y2="838" stroke="#537D96"/>
+  <line x1="620" y1="838" x2="620" y2="1066" stroke="#537D96"/>
+  <line x1="620" y1="1066" x2="350" y2="1066" stroke="#537D96" marker-end="url(#ah)"/>
+  <text x="332" y="896" font-size="11" fill="#6B6158">是</text>
+  <text x="500" y="830" font-size="11" fill="#6B6158">否</text>
+  <line x1="350" y1="1066" x2="350" y2="1098" stroke="#537D96" marker-end="url(#ah)"/>
+  <rect x="140" y="1098" width="420" height="46" rx="4" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="350" y="1126" text-anchor="middle" font-size="13" fill="#2A2622">MemoryTrigger 异步提取跨会话记忆</text>
+  <line x1="350" y1="1144" x2="350" y2="1176" stroke="#537D96" marker-end="url(#ah)"/>
+  <circle cx="350" cy="1192" r="17" fill="none" stroke="#2A2622" stroke-width="2"/>
+  <circle cx="350" cy="1192" r="10" fill="#2A2622"/>
+</svg>
+<p class="note">实心圆为起点，同心圆为终点；菱形为分支判断。整编流水线（CurationPipeline）与跨会话记忆提取（MemoryTrigger）都是对话结束后的异步旁路，不阻塞 SSE 输出。</p>
+</div>
+
+<div class="page">
+  <h2>图 3 · 类图（分层节选）</h2>
+  <p class="sub">controller → service → mapper → entity 的依赖关系</p>
+<svg viewBox="0 0 1020 600" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>后端分层类图</title>
+  <defs>
+    <marker id="dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#8F867B" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <line x1="760" y1="30" x2="810" y2="30" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <text x="818" y="34" font-size="11" fill="#6B6158">&#171;uses&#187; 依赖</text>
+  <text x="20" y="99" font-size="11" fill="#6B6158">controller</text>
+  <text x="20" y="236" font-size="11" fill="#6B6158">service</text>
+  <text x="20" y="376" font-size="11" fill="#6B6158">mapper</text>
+  <text x="20" y="500" font-size="11" fill="#6B6158">entity</text>
+  <rect x="110" y="70" width="145" height="50" rx="2" fill="rgba(157,95,77,0.07)" stroke="#9D5F4D"/>
+  <text x="120" y="91" font-size="11.5" fill="#2A2622">AuthController</text>
+  <text x="120" y="109" font-size="11" fill="#6B6158">/auth</text>
+  <rect x="261" y="70" width="145" height="50" rx="2" fill="rgba(157,95,77,0.07)" stroke="#9D5F4D"/>
+  <text x="271" y="91" font-size="11.5" fill="#2A2622">ChatController</text>
+  <text x="271" y="109" font-size="11" fill="#6B6158">/ai · SSE</text>
+  <rect x="412" y="70" width="145" height="50" rx="2" fill="rgba(157,95,77,0.07)" stroke="#9D5F4D"/>
+  <text x="422" y="91" font-size="11.5" fill="#2A2622">PersonalKbController</text>
+  <text x="422" y="109" font-size="11" fill="#6B6158">/kb/personal</text>
+  <rect x="563" y="70" width="145" height="50" rx="2" fill="rgba(157,95,77,0.07)" stroke="#9D5F4D"/>
+  <text x="573" y="91" font-size="11.5" fill="#2A2622">GraphController</text>
+  <text x="573" y="109" font-size="11" fill="#6B6158">/kb/graph</text>
+  <rect x="714" y="70" width="145" height="50" rx="2" fill="rgba(157,95,77,0.07)" stroke="#9D5F4D"/>
+  <text x="724" y="91" font-size="11.5" fill="#2A2622">ConfigController</text>
+  <text x="724" y="109" font-size="11" fill="#6B6158">/config</text>
+  <rect x="865" y="70" width="145" height="50" rx="2" fill="rgba(157,95,77,0.07)" stroke="#9D5F4D"/>
+  <text x="875" y="91" font-size="11.5" fill="#2A2622">CurationController</text>
+  <text x="875" y="109" font-size="11" fill="#6B6158">/kb/curate</text>
+  <rect x="110" y="200" width="145" height="64" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="120" y="223" font-size="11.5" fill="#2A2622">ConversationStore</text>
+  <text x="120" y="241" font-size="11" fill="#6B6158">+saveMessage()</text>
+  <text x="120" y="255" font-size="11" fill="#6B6158">+listMessages()</text>
+  <rect x="261" y="200" width="145" height="64" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="271" y="223" font-size="11.5" fill="#2A2622">ChatOrchestrator</text>
+  <text x="271" y="241" font-size="11" fill="#6B6158">+streamChat()</text>
+  <text x="271" y="255" font-size="11" fill="#6B6158">上下文组装 + SSE</text>
+  <rect x="412" y="200" width="145" height="64" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="422" y="223" font-size="11.5" fill="#2A2622">LlmClient</text>
+  <text x="422" y="241" font-size="11" fill="#6B6158">+chat() +streamChat()</text>
+  <text x="422" y="255" font-size="11" fill="#6B6158">+describeImage()</text>
+  <rect x="563" y="200" width="145" height="64" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="573" y="223" font-size="11.5" fill="#2A2622">KbRetrievalGateway</text>
+  <text x="573" y="241" font-size="11" fill="#6B6158">+searchPersonalDocs()</text>
+  <text x="573" y="255" font-size="11" fill="#6B6158">三路召回网关</text>
+  <rect x="714" y="200" width="145" height="64" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="724" y="223" font-size="11.5" fill="#2A2622">EmbeddingService</text>
+  <text x="724" y="241" font-size="11" fill="#6B6158">+embed()</text>
+  <text x="724" y="255" font-size="11" fill="#6B6158">+insertVector()</text>
+  <rect x="865" y="200" width="145" height="64" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="875" y="223" font-size="11.5" fill="#2A2622">CurationPipeline</text>
+  <text x="875" y="241" font-size="11" fill="#6B6158">+run()</text>
+  <text x="875" y="255" font-size="11" fill="#6B6158">四步整编流水线</text>
+  <rect x="261" y="350" width="145" height="44" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="271" y="370" font-size="11.5" fill="#2A2622">AiSessionMapper</text>
+  <text x="271" y="386" font-size="11" fill="#6B6158">&#171;interface&#187;</text>
+  <rect x="412" y="350" width="145" height="44" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="422" y="370" font-size="11.5" fill="#2A2622">AiMessageMapper</text>
+  <text x="422" y="386" font-size="11" fill="#6B6158">&#171;interface&#187;</text>
+  <rect x="563" y="350" width="145" height="44" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="573" y="370" font-size="11.5" fill="#2A2622">KbPersonalDocMapper</text>
+  <text x="573" y="386" font-size="11" fill="#6B6158">&#171;interface&#187;</text>
+  <rect x="714" y="350" width="145" height="44" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="724" y="370" font-size="11.5" fill="#2A2622">MemoryFactMapper</text>
+  <text x="724" y="386" font-size="11" fill="#6B6158">&#171;interface&#187;</text>
+  <rect x="110" y="470" width="145" height="52" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="120" y="492" font-size="11.5" fill="#2A2622">User</text>
+  <text x="120" y="510" font-size="11" fill="#6B6158">id, role</text>
+  <rect x="261" y="470" width="145" height="52" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="271" y="492" font-size="11.5" fill="#2A2622">AiSession</text>
+  <text x="271" y="510" font-size="11" fill="#6B6158">id, title, pinned</text>
+  <rect x="412" y="470" width="145" height="52" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="422" y="492" font-size="11.5" fill="#2A2622">AiMessage</text>
+  <text x="422" y="510" font-size="11" fill="#6B6158">sessionId, role</text>
+  <rect x="563" y="470" width="145" height="52" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="573" y="492" font-size="11.5" fill="#2A2622">KbPersonalDoc</text>
+  <text x="573" y="510" font-size="11" fill="#6B6158">title, contentMd</text>
+  <rect x="714" y="470" width="145" height="52" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="724" y="492" font-size="11.5" fill="#2A2622">MemoryFact</text>
+  <text x="724" y="510" font-size="11" fill="#6B6158">content, tags</text>
+  <rect x="865" y="470" width="145" height="52" rx="2" fill="rgba(74,107,74,0.08)" stroke="#4A6B4A"/>
+  <text x="875" y="492" font-size="11.5" fill="#2A2622">LlmConfig</text>
+  <text x="875" y="510" font-size="11" fill="#6B6158">provider, apiKey</text>
+  <line x1="333.5" y1="120" x2="333.5" y2="196" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="484.5" y1="120" x2="635.5" y2="196" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="635.5" y1="120" x2="635.5" y2="196" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="786.5" y1="120" x2="484.5" y2="196" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="937.5" y1="120" x2="937.5" y2="196" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="261" y1="232" x2="256" y2="232" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="406" y1="232" x2="411" y2="232" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="708" y1="232" x2="713" y2="232" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <path d="M 333.5 264 C 333.5 330 635.5 330 635.5 264" fill="none" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="182.5" y1="264" x2="328.5" y2="346" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="333.5" y1="264" x2="479.5" y2="346" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="635.5" y1="264" x2="635.5" y2="346" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="333.5" y1="394" x2="333.5" y2="466" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="484.5" y1="394" x2="484.5" y2="466" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="635.5" y1="394" x2="635.5" y2="466" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+  <line x1="786.5" y1="394" x2="786.5" y2="466" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+</svg>
+<p class="note">节选图。实际 controller 19 个、service 20+ 个、mapper 15 个、entity 16 个，此处只画核心链路。未画出的依赖：ChatOrchestrator 还引用 LlmClient / KbRetrievalGateway / MemoryFactService；AuthController → UserMapper → User；LlmClient 读写 LlmConfig；KbRetrievalGateway 与 CurationPipeline 共用 EmbeddingService。</p>
+</div>
+
+</body>
+</html>

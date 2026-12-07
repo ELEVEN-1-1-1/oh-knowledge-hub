@@ -1,0 +1,147 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: oh-knowledge-hub
+  # 排除未使用的 Neo4j 自动配置（classpath 有 neo4j driver 导致自动连接 localhost:7687
+  # 失败，使 /actuator/health 永久 DOWN）
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.neo4j.Neo4jAutoConfiguration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  # MySQL
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/oh_knowledge_hub?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Shanghai&useSSL=false
+    username: ${MYSQL_USER:root}
+    password: 123456
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  # Jackson
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.oh.knowledgehub.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+    banner: false
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+# Knife4j API Doc
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+# ============================================================
+#  伴生式知识中枢 — 业务配置
+# ============================================================
+oh:
+  kb:
+    # LLM 提供商: claude | deepseek
+    llm-provider: ${LLM_PROVIDER:claude}
+
+    # v1.0 Embedding 配置 — 本地 ONNX + FAISS
+    embedding:
+      model-path: ${EMBEDDING_MODEL_PATH:models/bge-small-zh-v1.5/model.onnx}
+      tokenizer-path: ${EMBEDDING_TOKENIZER_PATH:models/bge-small-zh-v1.5/tokenizer.json}
+      dimension: 512
+      # FAISS 索引文件保存路径（D 盘）
+      vector-index-dir: ${FAISS_INDEX_DIR:data/vector-index}
+
+    # Claude / Anthropic API
+    claude:
+      api-key: ${CLAUDE_API_KEY:}
+      base-url: https://api.anthropic.com
+      default-model: claude-sonnet-4-20250514
+      light-model: claude-haiku-3-5-20241022  # 用于信号检测/重排等轻量任务
+      max-tokens: 8192
+      temperature: 0.3
+
+    # Milvus 向量数据库
+    milvus:
+      host: ${MILVUS_HOST:localhost}
+      port: ${MILVUS_PORT:19530}
+      database: oh_knowledge_hub
+      collection-prefix: oh_kb_
+
+    # Neo4j 知识图谱
+    neo4j:
+      uri: ${NEO4J_URI:bolt://localhost:7687}
+      username: ${NEO4J_USER:neo4j}
+      password: ${NEO4J_PASSWORD:password}
+      database: ${NEO4J_DATABASE:neo4j}
+
+    # MinIO 对象存储 (Markdown 镜像)
+    minio:
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${MINIO_ACCESS_KEY:minioadmin}
+      secret-key: ${MINIO_SECRET_KEY:minioadmin}
+      bucket: oh-knowledge-hub
+
+    # 整编流水线
+    curation:
+      # SignalDetector 去抖延迟 (ms)
+      signal-debounce-ms: 800
+      # Signal salience 阈值，低于此值的信号直接丢弃
+      salience-threshold: 0.5
+      # 会话闲置触发深整编的分钟数
+      idle-curation-minutes: 30
+      # 入库前 Milvus 相似度去重阈值 (cosine)
+      dedup-threshold: 0.92
+
+    # 扩散性建议
+    diffuse:
+      # 实时扩散首条推送 P95 目标 (ms)
+      first-item-target-ms: 800
+      # 实时扩散超时降级时间 (ms)
+      timeout-ms: 1500
+      # 三路召回各自 topK
+      recall-top-k: 5
+
+    # DeepSeek API (OpenAI 兼容)
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: https://api.deepseek.com
+      default-model: deepseek-v4-flash
+      light-model: deepseek-v4-flash
+      max-tokens: 8192
+      temperature: 0.3
+
+    # 华为手表健康数据同步
+    health:
+      client-id: ${HUAWEI_CLIENT_ID:}
+      client-secret: ${HUAWEI_CLIENT_SECRET:}
+      access-token: ${HUAWEI_ACCESS_TOKEN:}
+      cron: 0 0 8 * * ?

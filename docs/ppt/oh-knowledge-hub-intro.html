@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伴生式研发知识中枢 v0.3</title>
+<style>
+  :root {
+    --bg: #F8F4ED;
+    --card: #FCFAF5;
+    --ink: #3B3D3F;
+    --ink-2: #6B6F73;
+    --ink-3: #8E9196;
+    --accent: #537D96;
+    --line: rgba(122, 96, 88, 0.18);
+    --serif: 'EB Garamond', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+    --ui: system-ui, -apple-system, 'PingFang SC', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--serif); }
+  body { overflow: hidden; }
+
+  #stage {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    background: var(--bg);
+    position: relative;
+    padding: 64px 88px;
+    display: none;
+    flex-direction: column;
+    transform-origin: center center;
+  }
+  .slide.active { display: flex; }
+
+  .kicker {
+    font-family: var(--ui);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 0.5px solid var(--line);
+    margin-bottom: 40px;
+  }
+  .page-no { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  h1 { font-size: 1.6rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1.3; margin-bottom: 28px; }
+  h1 .no {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    vertical-align: super;
+    margin-right: 10px;
+  }
+  h2 { font-size: 1.25rem; font-weight: 500; border-left: 2px solid var(--accent); padding-left: 10px; border-radius: 0; margin-bottom: 20px; line-height: 1.35; }
+  p, li { font-size: 1rem; line-height: 1.75; color: var(--ink); }
+  .sub { color: var(--ink-2); font-size: 0.95rem; }
+
+  .card-grid {
+    display: grid;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+  }
+  .card {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-radius: 6px;
+    padding: 24px 26px;
+  }
+  .card .t { font-weight: 500; font-size: 1.05rem; margin-bottom: 10px; }
+  .card .t .dot { color: var(--accent); margin-right: 8px; }
+  .card ul { list-style: none; }
+  .card li { font-size: 0.92rem; line-height: 1.7; color: var(--ink-2); padding-left: 14px; position: relative; }
+  .card li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
+
+  .flow { display: flex; align-items: center; justify-content: center; gap: 0; flex: 1; flex-wrap: wrap; }
+  .flow .node {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  .flow .node .en { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); display: block; margin-bottom: 4px; }
+  .flow .arrow { color: var(--ink-3); font-size: 1.2rem; padding: 0 10px; }
+
+  .stat-row { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 30px; }
+  .stat { min-width: 130px; }
+  .stat .v { font-family: var(--mono); font-size: 1.7rem; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 0.8rem; color: var(--ink-3); font-family: var(--ui); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th { text-align: left; font-weight: 500; color: var(--ink-2); padding: 10px 12px; border-bottom: 1px solid var(--line); font-family: var(--ui); font-size: 0.8rem; }
+  td { padding: 9px 12px; border-bottom: 0.5px solid rgba(122,96,88,0.12); }
+  tr:last-child td { border-bottom: none; }
+  td .mono { font-family: var(--mono); font-size: 0.82rem; }
+
+  .quote {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+  }
+  .quote .big {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .quote .big em { font-style: normal; color: var(--accent); }
+  .quote .small { color: var(--ink-2); font-size: 1rem; line-height: 1.8; }
+
+  .cover { justify-content: center; }
+  .cover .title { font-size: 2.4rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.35; margin-bottom: 22px; }
+  .cover .tag { font-size: 1.15rem; color: var(--ink-2); margin-bottom: 46px; }
+  .cover .meta { font-family: var(--ui); font-size: 0.85rem; color: var(--ink-3); letter-spacing: 0.08em; }
+  .cover .rule { width: 64px; height: 2px; background: var(--accent); margin-bottom: 22px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+  .versus { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; flex: 1; align-items: center; }
+  .versus .vs { font-family: var(--mono); color: var(--ink-3); font-size: 0.9rem; }
+
+  .list-block { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .list-block .item { display: flex; gap: 16px; align-items: baseline; }
+  .list-block .num { font-family: var(--mono); color: var(--accent); font-size: 0.95rem; min-width: 34px; }
+  .list-block .txt { font-size: 1.02rem; line-height: 1.7; }
+  .list-block .txt .h { font-weight: 500; }
+  .list-block .txt .d { color: var(--ink-2); font-size: 0.92rem; }
+
+  .foot { position: absolute; bottom: 34px; left: 88px; right: 88px; font-family: var(--ui); font-size: 0.75rem; color: var(--ink-3); border-top: 0.5px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between; }
+
+  #hint {
+    position: fixed; right: 18px; bottom: 18px;
+    font-family: var(--ui); font-size: 0.72rem; color: var(--ink-3);
+    background: var(--card); border: 0.5px solid var(--line); border-radius: 4px;
+    padding: 5px 10px; opacity: 0.7;
+  }
+  @media print {
+    body { overflow: visible; }
+    #stage { position: static; display: block; }
+    .slide { display: flex; page-break-after: always; margin: 0 auto; }
+    #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <section class="slide cover active">
+    <div class="kicker"><span>伴生式研发知识中枢 · PROJECT BRIEF</span><span class="page-no">01 / 14</span></div>
+    <div class="quote">
+      <div class="title">伴生式研发知识中枢<br>v0.3</div>
+      <div class="rule"></div>
+      <div class="tag">让每一次对话，都自动沉淀为可检索、可分级、可复用的研发知识资产</div>
+      <div class="meta">Spring Boot 3.2 · Vue 3 · 本地 ONNX 向量化 · 双库分层 · 2026</div>
+    </div>
+    <div class="foot"><span>oh-knowledge-hub</span><span>结构 + AI，低成本高效</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>WHY</span><span class="page-no">02 / 14</span></div>
+    <h1><span class="no">02</span>研发知识，大多在产生的那一刻就流失了</h1>
+    <div class="card-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>散落</div>
+        <ul>
+          <li>知识散落在对话、文档、代码注释、方案评审里</li>
+          <li>对话里的一句关键决策，几小时后无迹可寻</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>难检索</div>
+        <ul>
+          <li>关键词搜不到语义相关的内容</li>
+          <li>「之前那个坑是怎么绕过去的」没有答案</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>不可复用</div>
+        <ul>
+          <li>沉淀下来的东西没有分级，无法判断是否可信</li>
+          <li>经验只存在于记得它的人脑子里</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>问题定义</span><span>对话即输入，知识即输出</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>PHILOSOPHY</span><span class="page-no">03 / 14</span></div>
+    <h1><span class="no">03</span>设计哲学：结构 + AI，低成本高效</h1>
+    <div class="two-col">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>LLM 只做两件事</div>
+        <ul>
+          <li>理解语义</li>
+          <li>生成内容</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>其余全部结构化代码</div>
+        <ul>
+          <li>参数提取、路由分发、能力调用、数据校验</li>
+          <li>确定性的环节不交给模型，省钱、可控、可测</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:26px">骨架代码负责确定性，LLM 只填需要语义的血肉。成本可控，行为可审计。</p>
+    <div class="foot"><span>设计哲学</span><span>能写代码解决的，不调用模型</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>ARCHITECTURE</span><span class="page-no">04 / 14</span></div>
+    <h1><span class="no">04</span>整体架构：前后端分离，能力分层</h1>
+    <div class="flow">
+      <div class="node"><span class="en">Vue 3 + AntDV + G6</span>前端 · 对话 / 图谱 / 工作区</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">REST + SSE</span>Controller · 16 个接口组</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Service</span>对话编排 · 整编流水线 · 记忆 · 检索</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Mapper / Entity</span>MyBatis-Plus</div>
+    </div>
+    <div class="card-grid" style="grid-template-columns:repeat(4,1fr); margin-top:34px">
+      <div class="card"><div class="t"><span class="dot">●</span>MySQL</div><ul><li>业务数据主存储</li></ul></div>
+      <div class="card"><div class="t"><span class="dot">●</span>Neo4j</div><ul><li>知识图谱 · 实体关联</li></ul></div>
+      <div class="card"><div class="t"><span class="dot">●</span>本地 ONNX</div><ul><li>bge-small-zh 向量化，数据不出本机</li></ul></div>
+      <div class="card"><div class="t"><span class="dot">●</span>Milvus / MinIO</div><ul><li>向量检索 · 对象存储</li></ul></div>
+    </div>
+    <div class="foot"><span>架构总览</span><span>Java 17 · Spring Boot 3.2.5</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>CORE MODEL</span><span class="page-no">05 / 14</span></div>
+    <h1><span class="no">05</span>双库分层：会做事的库，与会说话的库</h1>
+    <div class="two-col">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>Karpathy 库 · 可执行能力</div>
+        <ul>
+          <li>人工验证、原子化拆分、互链关联</li>
+          <li>每条都是可调用的 API / 函数</li>
+          <li>AI 直接调用，0 LLM 开销</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>RAG 库 · 可参考知识</div>
+        <ul>
+          <li>文档 / Markdown，按可信度分层标注</li>
+          <li>LLM 在缺乏确定答案时阅读引用</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flow" style="margin-top:30px">
+      <div class="node"><span class="en">可执行?</span>对话沉淀</div>
+      <div class="arrow">→</div>
+      <div class="node" style="border-color:var(--accent)"><span class="en">Karpathy 库</span>API 注册 · 直接调用</div>
+      <div class="arrow">↕</div>
+      <div class="node" style="border-color:var(--accent)"><span class="en">RAG 库</span>可信度标注 · 引用</div>
+    </div>
+    <div class="foot"><span>知识分层</span><span>能力与知识的边界，由审核分流决定</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>PIPELINE</span><span class="page-no">06 / 14</span></div>
+    <h1><span class="no">06</span>知识沉淀闭环：对话到资产，五步流水线</h1>
+    <div class="flow">
+      <div class="node"><span class="en">SignalDetector</span>捕捉信号</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Router</span>是否值得落库</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Slicer</span>长文切分</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Extractor</span>结构化提取</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Rewriter</span>独立可读改写</div>
+    </div>
+    <div class="card-grid" style="grid-template-columns:1fr 1fr; margin-top:34px">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>可执行</div>
+        <ul><li>进入 Karpathy 库，注册为可调用 API</li></ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>可参考</div>
+        <ul><li>进入 RAG 库，标注可信度分层</li></ul>
+      </div>
+    </div>
+    <div class="foot"><span>整编流水线</span><span>PipelineTracer 全程可追踪</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>FEATURE 1</span><span class="page-no">07 / 14</span></div>
+    <h1><span class="no">07</span>无感捕捉：不打扰对话，知识自动上岸</h1>
+    <div class="stat-row">
+      <div class="stat"><div class="v">&lt; 800ms</div><div class="l">信号判定耗时</div></div>
+      <div class="stat"><div class="v">5 类</div><div class="l">信号类型</div></div>
+      <div class="stat"><div class="v">旁路</div><div class="l">对话无感知</div></div>
+    </div>
+    <div class="card">
+      <div class="t"><span class="dot">●</span>SignalDetector（轻量模型）对话旁路监听</div>
+      <ul>
+        <li>KNOWLEDGE / DECISION / CODE / API / PITFALL / NONE</li>
+        <li>判定为知识信号才进入整编流水线，其余丢弃</li>
+        <li>去抖 800ms，会话闲置 30 分钟触发深整编</li>
+      </ul>
+    </div>
+    <div class="foot"><span>无感捕捉</span><span>捕捉的成本，远低于事后回忆的成本</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>FEATURE 2</span><span class="page-no">08 / 14</span></div>
+    <h1><span class="no">08</span>严格分流：数据不串门，边界可审计</h1>
+    <div class="flow">
+      <div class="node"><span class="en">X-Workspace-Id</span>请求头</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Filter</span>上下文解析</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">AccessChecker</span>权限校验</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">RetrievalGateway</span>检索网关</div>
+    </div>
+    <div class="card-grid" style="grid-template-columns:1fr 1fr; margin-top:34px">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>工作区隔离</div>
+        <ul>
+          <li>STRICT 严格隔离，跨区数据不可见</li>
+          <li>跨区桥（Bridge）按方向显式授权</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>三重校验</div>
+        <ul>
+          <li>过滤器 → 访问检查 → 检索网关</li>
+          <li>CI 强制运行 WorkspaceIsolationTest</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>严格分流</span><span>检索与写入共用同一套边界规则</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>FEATURE 3</span><span class="page-no">09 / 14</span></div>
+    <h1><span class="no">09</span>扩散性建议：从被查询，到主动伴随</h1>
+    <div class="stat-row">
+      <div class="stat"><div class="v">&lt; 800ms</div><div class="l">首条推送 P95</div></div>
+      <div class="stat"><div class="v">3 路</div><div class="l">召回通道</div></div>
+      <div class="stat"><div class="v">SSE</div><div class="l">实时推送</div></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>三路召回</div>
+        <ul>
+          <li>向量语义召回（本地 ONNX）</li>
+          <li>图谱关联召回（Neo4j）</li>
+          <li>全文检索召回</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>语义重排 + 推送</div>
+        <ul>
+          <li>SemanticReranker 融合排序</li>
+          <li>看 A 文档时 SSE 推送语义联想</li>
+          <li>超时降级，首条 P95 &lt; 800ms</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>扩散性建议</span><span>知识库在你看文档时，主动递上下一步</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>DATA FLOW</span><span class="page-no">10 / 14</span></div>
+    <h1><span class="no">10</span>一次对话的完整旅程</h1>
+    <div class="list-block">
+      <div class="item"><span class="num">01</span><div class="txt"><span class="h">输入 + 选图</span><div class="d">文本与图片一起提交</div></div></div>
+      <div class="item"><span class="num">02</span><div class="txt"><span class="h">视觉描述</span><div class="d">图片经视觉模型转为四段式文字描述，增强上下文</div></div></div>
+      <div class="item"><span class="num">03</span><div class="txt"><span class="h">三路检索</span><div class="d">向量 / 图谱 / 全文，RAG 结果置顶</div></div></div>
+      <div class="item"><span class="num">04</span><div class="txt"><span class="h">上下文组装</span><div class="d">系统 prompt + 用户 profile + 跨会话记忆 + 旧对话摘要</div></div></div>
+      <div class="item"><span class="num">05</span><div class="txt"><span class="h">流式返回</span><div class="d">LLM 流式生成，SSE 逐字推送到前端</div></div></div>
+      <div class="item"><span class="num">06</span><div class="txt"><span class="h">异步沉淀</span><div class="d">消息入库 → 信号检测 → 整编流水线 → 双库分流</div></div></div>
+    </div>
+    <div class="foot"><span>对话数据流</span><span>对话与沉淀解耦，主链路零延迟负担</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>STACK</span><span class="page-no">11 / 14</span></div>
+    <h1><span class="no">11</span>技术栈全景</h1>
+    <table>
+      <tr><th style="width:18%">层</th><th>选型</th><th style="width:34%">用途</th></tr>
+      <tr><td class="mono">后端</td><td>Spring Boot 3.2.5 · Java 17 · MyBatis-Plus</td><td>REST / SSE / 业务分层</td></tr>
+      <tr><td class="mono">前端</td><td>Vue 3 · Vite · Ant Design Vue · Pinia</td><td>对话 / 图谱可视化（G6）/ 工作区</td></tr>
+      <tr><td class="mono">AI</td><td>Claude / DeepSeek（可切换）</td><td>语义理解与内容生成，多模型槽位</td></tr>
+      <tr><td class="mono">向量</td><td>BGE-Small-ZH-v1.5 · ONNX Runtime（本地）</td><td>512 维本地向量化，密钥与数据不出本机</td></tr>
+      <tr><td class="mono">存储</td><td>MySQL · Milvus · Neo4j · MinIO</td><td>业务 / 向量 / 图谱 / 对象存储</td></tr>
+      <tr><td class="mono">安全</td><td>Spring Security · JWT · AES</td><td>无状态认证，工作区隔离，密钥加密存储</td></tr>
+      <tr><td class="mono">扩展</td><td>华为健康同步 · TTS/Whisper · Wikidata · 评分优化</td><td>能力插件持续接入</td></tr>
+    </table>
+    <div class="foot"><span>技术栈</span><span>基础设施 Docker 一键编排</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>IMPLEMENTATION</span><span class="page-no">12 / 14</span></div>
+    <h1><span class="no">12</span>关键实现细节</h1>
+    <div class="card-grid" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>本地 ONNX 向量化</div>
+        <ul>
+          <li>纯 Java 推理，模型内嵌，不依赖外部 API</li>
+          <li>FlatVectorIndex 自建索引，支持增量重建</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>JWT 无状态认证</div>
+        <ul>
+          <li>过滤器链 + 验签，身份自证，服务端零会话</li>
+          <li>API Key AES 加密落库</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>SSE 流式对话</div>
+        <ul>
+          <li>WebFlux 流式接收，逐字推送，首字延迟可控</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>跨会话记忆</div>
+        <ul>
+          <li>滚动摘要 + 事实提取，持久化到文件与库</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>实现细节</span><span>LLM 只出现在不得不理解语义的时刻</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>ROADMAP</span><span class="page-no">13 / 14</span></div>
+    <h1><span class="no">13</span>现状与路线图</h1>
+    <div class="two-col">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>v0.3 已完成</div>
+        <ul>
+          <li>无感捕捉 · 严格分流 · 扩散性建议</li>
+          <li>双库分层 · 整编流水线 · 跨会话记忆</li>
+          <li>工作区隔离与强制测试</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>方向</div>
+        <ul>
+          <li>知识图谱关联评估（GNN）</li>
+          <li>视觉模型能力接入，多模态记忆</li>
+          <li>从「被查询」走向「主动伴随」</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:26px">让知识中枢成为研发过程本身的一部分，而不是事后补录的工具。</p>
+    <div class="foot"><span>路线图</span><span>结构决定下限，AI 决定上限</span></div>
+  </section>
+
+  <section class="slide cover">
+    <div class="kicker"><span>Q &amp; A</span><span class="page-no">14 / 14</span></div>
+    <div class="quote">
+      <div class="title" style="font-size:1.9rem">结构决定下限，<br>AI 决定上限</div>
+      <div class="rule"></div>
+      <div class="tag">谢谢 · 欢迎交流</div>
+      <div class="meta">伴生式研发知识中枢 · oh-knowledge-hub</div>
+    </div>
+    <div class="foot"><span>THANK YOU</span><span>每一次对话都算数</span></div>
+  </section>
+
+</div>
+
+<div id="hint">← → 翻页 · F11 全屏</div>
+
+<script>
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var current = 0;
+  var stage = document.getElementById('stage');
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    slides.forEach(function(el) { el.style.transform = 'scale(' + s + ')'; });
+  }
+
+  function go(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(el, i) {
+      el.classList.toggle('active', i === current);
+    });
+  }
+
+  window.addEventListener('resize', fit);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+  fit();
+  go(0);
+</script>
+</body>
+</html>

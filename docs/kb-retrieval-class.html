@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>个人知识库检索层 · 类图与实现</title>
+<style>
+  :root{--accent:#537D96;--ochre:#9D5F4D;--green:#4A6B4A;--gray:#8F867B;
+        --paper:#F5EFE4;--card:#FBF7EE;--text:#2A2622;--muted:#6B6158;--border:#D8CFBE}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--text);
+       font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC',sans-serif;line-height:1.7}
+  .page{padding:26px 30px 34px}
+  h1{font-size:19px;font-weight:600;margin:0 0 3px}
+  h2{font-size:15px;font-weight:600;margin:22px 0 8px;border-left:3px solid var(--accent);padding-left:9px}
+  .sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+  .cover{border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:6px}
+  svg{width:100%;height:auto;display:block}
+  .note{font-size:11.5px;color:var(--muted);margin-top:10px}
+  ol,ul{font-size:13px;padding-left:22px;margin:6px 0}
+  li{margin:3px 0}
+  table{border-collapse:collapse;font-size:12px;margin:8px 0}
+  th,td{border:1px solid var(--border);padding:4px 10px;text-align:left}
+  th{background:rgba(83,125,150,0.10);font-weight:600}
+  code{font-family:Consolas,Menlo,monospace;font-size:12px;background:rgba(143,134,123,0.14);padding:1px 4px;border-radius:3px}
+  .flag{font-size:12.5px;border-left:3px solid var(--ochre);padding-left:10px;margin:8px 0;color:#4A433C}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="cover">
+    <h1>个人知识库检索层 · 类图与实现</h1>
+    <p class="sub">依据 src/main/java/com/oh/knowledgehub 实际代码绘制</p>
+  </div>
+<svg viewBox="0 0 1240 950" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>个人知识库检索层类图</title>
+  <defs>
+    <marker id="kd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#8F867B" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <line x1="24" y1="26" x2="74" y2="26" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <text x="82" y="30" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">&#171;uses&#187; 依赖 / 调用</text>
+
+  <text x="20" y="52" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">调用方</text>
+  <text x="230" y="52" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">入口网关</text>
+  <text x="470" y="52" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">统一检索引擎</text>
+  <text x="750" y="52" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">向量层</text>
+  <text x="990" y="52" font-size="11" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">图谱层</text>
+
+  <rect x="20" y="64" width="180" height="196" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="32" y="82" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;caller&#187; 调用方</text>
+  <line x1="32" y1="90" x2="188" y2="90" stroke="#D8CFBE"/>
+  <text x="32" y="108" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">PersonalKbController</text>
+  <text x="32" y="124" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">GraphController</text>
+  <text x="32" y="140" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">OrgKbController</text>
+  <text x="32" y="156" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">ChatOrchestrator</text>
+  <text x="32" y="172" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">ToolRouter</text>
+  <text x="32" y="196" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">共 5 处调用点，</text>
+  <text x="32" y="210" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">全部经网关</text>
+
+  <rect x="230" y="64" width="210" height="196" rx="2" fill="rgba(83,125,150,0.10)" stroke="#537D96"/>
+  <text x="242" y="82" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; KbRetrievalGateway</text>
+  <line x1="242" y1="90" x2="428" y2="90" stroke="#D8CFBE"/>
+  <text x="242" y="108" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- searchService</text>
+  <text x="242" y="124" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- personalDocMapper</text>
+  <text x="242" y="140" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- orgDocMapper</text>
+  <text x="242" y="156" font-size="10.5" fill="#9D5F4D" font-family="'Microsoft YaHei',sans-serif">- embeddingService（未用）</text>
+  <line x1="242" y1="166" x2="428" y2="166" stroke="#D8CFBE"/>
+  <text x="242" y="184" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ searchPersonalDocs(uid, kw)</text>
+  <text x="242" y="200" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ listPersonalDocs(...)</text>
+  <text x="242" y="216" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ listPersonalCategories(uid)</text>
+  <text x="242" y="232" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ listOrgDocs(uid)</text>
+  <text x="242" y="250" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">唯一检索入口 · 单用户模式</text>
+
+  <rect x="470" y="64" width="250" height="270" rx="2" fill="rgba(74,107,74,0.09)" stroke="#4A6B4A"/>
+  <text x="482" y="82" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; SearchService</text>
+  <line x1="482" y1="90" x2="708" y2="90" stroke="#D8CFBE"/>
+  <text x="482" y="108" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- embeddingService</text>
+  <text x="482" y="124" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- docMapper: KbPersonalDocMapper</text>
+  <text x="482" y="140" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- edgeMapper: KbDocEdgeMapper</text>
+  <text x="482" y="156" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- docMetaMapper: DocMetaMapper</text>
+  <line x1="482" y1="166" x2="708" y2="166" stroke="#D8CFBE"/>
+  <text x="482" y="184" font-size="10.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">+ search(query, uid): SearchResult</text>
+  <line x1="482" y1="192" x2="708" y2="192" stroke="#D8CFBE"/>
+  <text x="482" y="210" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- loadMetaBatch(ids)</text>
+  <text x="482" y="226" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- scoreBoost(meta)</text>
+  <text x="482" y="242" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- getTrustWeight(status)</text>
+  <text x="482" y="258" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- getRelationWeight(relation)</text>
+  <text x="482" y="274" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- mapTrustLevel(status)</text>
+  <line x1="482" y1="284" x2="708" y2="284" stroke="#D8CFBE"/>
+  <text x="482" y="302" font-size="10.5" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">&#171;record&#187; ScoredDoc(doc, score, source)</text>
+  <text x="482" y="322" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">向量召回 → 加权 → 图谱展开 → 去重</text>
+
+  <rect x="470" y="364" width="250" height="64" rx="2" fill="rgba(74,107,74,0.05)" stroke="#4A6B4A"/>
+  <text x="482" y="382" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;DTO&#187; SearchResult</text>
+  <line x1="482" y1="390" x2="708" y2="390" stroke="#D8CFBE"/>
+  <text x="482" y="408" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- query: String</text>
+  <text x="482" y="422" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- items: List&lt;SearchResultItem&gt;</text>
+
+  <rect x="470" y="448" width="250" height="110" rx="2" fill="rgba(74,107,74,0.05)" stroke="#4A6B4A"/>
+  <text x="482" y="466" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;DTO&#187; SearchResultItem</text>
+  <line x1="482" y1="474" x2="708" y2="474" stroke="#D8CFBE"/>
+  <text x="482" y="492" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- docId / title / status</text>
+  <text x="482" y="508" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- trustLevel / score / evidence</text>
+  <text x="482" y="524" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- scoreBreakdown</text>
+  <text x="482" y="540" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- createSafety</text>
+
+  <rect x="750" y="64" width="200" height="150" rx="2" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="762" y="82" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;service&#187; EmbeddingService</text>
+  <line x1="762" y1="90" x2="938" y2="90" stroke="#D8CFBE"/>
+  <text x="762" y="108" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- ortSession / tokenizer</text>
+  <text x="762" y="124" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- dimension = 512</text>
+  <line x1="762" y1="134" x2="938" y2="134" stroke="#D8CFBE"/>
+  <text x="762" y="152" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ embed(text): float[]</text>
+  <text x="762" y="168" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ searchSimilar(vec, topK)</text>
+  <text x="762" y="184" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ insertVector / removeVector</text>
+  <text x="762" y="202" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">- fallbackEmbed（模型缺失）</text>
+
+  <rect x="750" y="254" width="200" height="140" rx="2" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="762" y="272" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; VectorIndexManager</text>
+  <line x1="762" y1="280" x2="938" y2="280" stroke="#D8CFBE"/>
+  <text x="762" y="298" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- index: FlatVectorIndex</text>
+  <line x1="762" y1="308" x2="938" y2="308" stroke="#D8CFBE"/>
+  <text x="762" y="326" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ add / remove</text>
+  <text x="762" y="342" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ rebuildAll(docs)</text>
+  <text x="762" y="358" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ search(vec, topK)</text>
+  <text x="762" y="374" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ shutdown() → 落盘</text>
+  <text x="762" y="388" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">「record DocVector / SearchResult」</text>
+
+  <rect x="750" y="434" width="200" height="140" rx="2" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="762" y="452" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;plain java&#187; FlatVectorIndex</text>
+  <line x1="762" y1="460" x2="938" y2="460" stroke="#D8CFBE"/>
+  <text x="762" y="478" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- dimension: int</text>
+  <text x="762" y="494" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- vectors: List&lt;float[]&gt;</text>
+  <text x="762" y="510" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- docIds: List&lt;Integer&gt;</text>
+  <line x1="762" y1="520" x2="938" y2="520" stroke="#D8CFBE"/>
+  <text x="762" y="538" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ add / addAll / remove</text>
+  <text x="762" y="554" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ search(query, topK)</text>
+  <text x="762" y="570" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ save(path) / load(path)</text>
+
+  <rect x="990" y="64" width="210" height="70" rx="2" fill="rgba(157,95,77,0.08)" stroke="#9D5F4D"/>
+  <text x="1002" y="82" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;plain java&#187; BertTokenizer</text>
+  <line x1="1002" y1="90" x2="1188" y2="90" stroke="#D8CFBE"/>
+  <text x="1002" y="108" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- vocab: Map&lt;String,Integer&gt;</text>
+  <text x="1002" y="124" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ tokenize(text, maxLen)</text>
+
+  <rect x="990" y="174" width="210" height="150" rx="2" fill="rgba(110,90,130,0.10)" stroke="#6E5A82"/>
+  <text x="1002" y="192" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; GraphLinker</text>
+  <line x1="1002" y1="200" x2="1188" y2="200" stroke="#D8CFBE"/>
+  <text x="1002" y="218" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- edgeMapper / docMapper</text>
+  <text x="1002" y="234" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- wikilinkParser</text>
+  <line x1="1002" y1="244" x2="1188" y2="244" stroke="#D8CFBE"/>
+  <text x="1002" y="262" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ linkOnSave(doc)</text>
+  <text x="1002" y="278" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ manualLink(src, dst, rel, uid)</text>
+  <text x="1002" y="294" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ getOutgoing / getIncoming</text>
+  <text x="1002" y="310" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ unlink(edgeId)</text>
+
+  <rect x="990" y="344" width="210" height="80" rx="2" fill="rgba(110,90,130,0.10)" stroke="#6E5A82"/>
+  <text x="1002" y="362" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; WikilinkParser</text>
+  <line x1="1002" y1="370" x2="1188" y2="370" stroke="#D8CFBE"/>
+  <text x="1002" y="388" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- WIKILINK: Pattern</text>
+  <text x="1002" y="404" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ parseAndCreateEdges(...)</text>
+
+  <rect x="990" y="444" width="210" height="80" rx="2" fill="rgba(110,90,130,0.10)" stroke="#6E5A82"/>
+  <text x="1002" y="462" font-size="11.5" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;component&#187; EdgeBackfillService</text>
+  <line x1="1002" y1="470" x2="1188" y2="470" stroke="#D8CFBE"/>
+  <text x="1002" y="488" font-size="10.5" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ backfill(): BackfillResult</text>
+  <text x="1002" y="504" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">一次性补全历史文档的边</text>
+
+  <rect x="12" y="596" width="1216" height="150" rx="4" fill="rgba(143,134,123,0.05)" stroke="#D8CFBE"/>
+  <text x="24" y="616" font-size="12" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">持久化 —— MyBatis-Plus BaseMapper（无自定义 SQL）</text>
+  <rect x="24" y="632" width="230" height="96" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="36" y="650" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;@Scheduled&#187; VectorIndexRebuildTask</text>
+  <line x1="36" y1="658" x2="242" y2="658" stroke="#D8CFBE"/>
+  <text x="36" y="676" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- personalDocMapper / embeddingService</text>
+  <text x="36" y="692" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">- vectorIndexManager</text>
+  <text x="36" y="708" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">+ rebuild() 每天 3:00 全量重建</text>
+  <rect x="280" y="632" width="200" height="96" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="292" y="650" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;Mapper&#187; KbPersonalDocMapper</text>
+  <line x1="292" y1="658" x2="468" y2="658" stroke="#D8CFBE"/>
+  <text x="292" y="678" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">extends BaseMapper&lt;KbPersonalDoc&gt;</text>
+  <text x="292" y="696" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">回表取全文 / selectBatchIds</text>
+  <rect x="504" y="632" width="190" height="96" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="516" y="650" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;Mapper&#187; KbDocEdgeMapper</text>
+  <line x1="516" y1="658" x2="682" y2="658" stroke="#D8CFBE"/>
+  <text x="516" y="678" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">extends BaseMapper&lt;KbDocEdge&gt;</text>
+  <text x="516" y="696" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">图谱边 in(srcDocId)</text>
+  <rect x="718" y="632" width="180" height="96" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="730" y="650" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;Mapper&#187; DocMetaMapper</text>
+  <line x1="730" y1="658" x2="886" y2="658" stroke="#D8CFBE"/>
+  <text x="730" y="678" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">extends BaseMapper&lt;DocMeta&gt;</text>
+  <text x="730" y="696" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">评分元数据</text>
+  <rect x="922" y="632" width="170" height="96" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="934" y="650" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;Mapper&#187; KbOrgDocMapper</text>
+  <line x1="934" y1="658" x2="1080" y2="658" stroke="#D8CFBE"/>
+  <text x="934" y="678" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">extends BaseMapper&lt;KbOrgDoc&gt;</text>
+  <text x="934" y="696" font-size="10" fill="#6B6158" font-family="'Microsoft YaHei',sans-serif">小组库</text>
+
+  <rect x="12" y="776" width="1216" height="150" rx="4" fill="rgba(143,134,123,0.05)" stroke="#D8CFBE"/>
+  <text x="24" y="796" font-size="12" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">实体 &amp; 配置</text>
+  <rect x="24" y="812" width="250" height="104" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="36" y="830" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;entity&#187; t_kb_personal_doc</text>
+  <line x1="36" y1="838" x2="262" y2="838" stroke="#D8CFBE"/>
+  <text x="36" y="856" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">id / userId / title / contentMd</text>
+  <text x="36" y="874" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">status / sourceSessionId</text>
+  <text x="36" y="892" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">vectorId / minioPath / category</text>
+  <rect x="298" y="812" width="190" height="104" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="310" y="830" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;entity&#187; t_kb_doc_edge</text>
+  <line x1="310" y1="838" x2="476" y2="838" stroke="#D8CFBE"/>
+  <text x="310" y="856" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">srcDocId / dstDocId</text>
+  <text x="310" y="874" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">relation</text>
+  <text x="310" y="892" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">source / createdBy</text>
+  <rect x="512" y="812" width="190" height="104" rx="2" fill="rgba(143,134,123,0.10)" stroke="#8F867B"/>
+  <text x="524" y="830" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;entity&#187; t_doc_meta</text>
+  <line x1="524" y1="838" x2="690" y2="838" stroke="#D8CFBE"/>
+  <text x="524" y="856" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">docId / stage</text>
+  <text x="524" y="874" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">scoreTotal</text>
+  <text x="524" y="892" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">manualScore / idealScore</text>
+  <rect x="726" y="812" width="490" height="104" rx="2" fill="rgba(157,95,77,0.06)" stroke="#9D5F4D"/>
+  <text x="738" y="830" font-size="11" fill="#2A2622" font-family="'Microsoft YaHei',sans-serif">&#171;config&#187; KbProperties（oh.kb.*）</text>
+  <line x1="738" y1="838" x2="1204" y2="838" stroke="#D8CFBE"/>
+  <text x="738" y="856" font-size="10" fill="#9D5F4D" font-family="'Microsoft YaHei',sans-serif">Milvus / Neo4j 配置类存在，代码零引用</text>
+  <text x="738" y="874" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">embedding.modelPath / dimension / vectorIndexDir</text>
+  <text x="738" y="892" font-size="10" fill="#4A433C" font-family="'Microsoft YaHei',sans-serif">实际向量 → FlatVectorIndex；图边 → MySQL t_kb_doc_edge</text>
+
+  <line x1="200" y1="160" x2="226" y2="160" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="440" y1="150" x2="466" y2="150" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="335" y1="260" x2="335" y2="588" stroke="#8F867B" stroke-dasharray="5 4"/>
+  <line x1="335" y1="588" x2="380" y2="588" stroke="#8F867B" stroke-dasharray="5 4"/>
+  <line x1="380" y1="588" x2="380" y2="628" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="470" y1="290" x2="452" y2="290" stroke="#8F867B" stroke-dasharray="5 4"/>
+  <line x1="452" y1="290" x2="452" y2="600" stroke="#8F867B" stroke-dasharray="5 4"/>
+  <line x1="452" y1="600" x2="592" y2="600" stroke="#8F867B" stroke-dasharray="5 4"/>
+  <line x1="592" y1="600" x2="592" y2="628" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="720" y1="110" x2="746" y2="110" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="950" y1="120" x2="986" y2="95" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="850" y1="214" x2="850" y2="250" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="850" y1="394" x2="850" y2="430" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="1095" y1="324" x2="1095" y2="340" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="1200" y1="200" x2="1230" y2="200" stroke="#8F867B" stroke-dasharray="5 4"/>
+  <line x1="1230" y1="200" x2="1230" y2="580" stroke="#8F867B" stroke-dasharray="5 4"/>
+  <line x1="1230" y1="580" x2="660" y2="580" stroke="#8F867B" stroke-dasharray="5 4"/>
+  <line x1="660" y1="580" x2="660" y2="628" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="380" y1="728" x2="380" y2="808" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="599" y1="728" x2="599" y2="808" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+  <line x1="808" y1="728" x2="808" y2="808" stroke="#8F867B" stroke-dasharray="5 4" marker-end="url(#kd)"/>
+</svg>
+  <h2>这条链是怎么跑的</h2>
+  <ol>
+    <li><b>入口唯一</b>：<code>GET /kb/personal/docs?q=</code> 落到 <code>KbRetrievalGateway.searchPersonalDocs(userId, keyword)</code>。网关自己不检索，转手交给 <code>SearchService</code>。</li>
+    <li><b>向量召回 top20</b>：<code>EmbeddingService.embed(query)</code> 把问题编码成 512 维归一化向量（本地 ONNX bge-small-zh-v1.5；模型缺失时退化成基于 hashCode 的 sin 伪向量），再 <code>searchSimilar(vec, 20)</code> 走 <code>VectorIndexManager</code> → <code>FlatVectorIndex</code>，暴力内积取前 20。</li>
+    <li><b>过滤 + 回表</b>：丢掉 score &lt; 0.3 的；<code>selectBatchIds</code> 一次把文档捞回来；<code>loadMetaBatch</code> 一次 <code>in</code> 查询把 <code>t_doc_meta</code> 捞回来（避免 N+1）。</li>
+    <li><b>可信度加权</b>：<code>score = 相似度 × getTrustWeight(status) × scoreBoost(meta)</code>。</li>
+    <li><b>图谱展开</b>：只对前 5 条，一次 <code>in(srcDocId)</code> 查 <code>t_kb_doc_edge</code>，邻居按 <code>父分 × getRelationWeight(relation)</code> 追加进候选池，evidence 标成 <code>graph:&lt;relation&gt;</code>。</li>
+    <li><b>排序 + session 去重</b>：按分数降序，同一 <code>sourceSessionId</code> 只留一条，取前 10。</li>
+    <li><b>回表取全文</b>：网关按引擎给的 docId 顺序 <code>selectBatchIds</code>，拼回 <code>List&lt;KbPersonalDoc&gt;</code>。</li>
+  </ol>
+
+  <h2>三张权重表</h2>
+  <table>
+    <tr><th>getTrustWeight（状态）</th><th>值</th><th>getRelationWeight（关系）</th><th>值</th><th>scoreBoost（评分）</th><th>值</th></tr>
+    <tr><td>PUBLISHED</td><td>1.0</td><td>supersedes</td><td>0.9</td><td>无 meta</td><td>1.0</td></tr>
+    <tr><td>DRAFT</td><td>0.5</td><td>references</td><td>0.7</td><td>score ≤ 0（休眠）</td><td>0.3</td></tr>
+    <tr><td>DRAFT_LOW</td><td>0.2</td><td>part_of</td><td>0.6</td><td>score 0~1</td><td>0.8 + s×0.5</td></tr>
+    <tr><td>其他 / null</td><td>0.3</td><td>related_to</td><td>0.4</td><td>区间</td><td>0.8 ~ 1.3</td></tr>
+  </table>
+  <p class="note">mapTrustLevel：PUBLISHED→L1，DRAFT→L3，其他→L4。manual_score 优先于 score_total。图谱展开只在向量命中里排前 5 的文档上做，而且只往外跳一跳，不做多跳遍历。</p>
+
+  <h2>代码和注释对不上的四处</h2>
+  <div class="flag"><code>SearchService</code> 类注释写「向量检索（FAISS）」，<code>KbPersonalDoc.vectorId</code> 注释写「Milvus 中对应向量」，实际写进去的是字符串 <code>"faiss-" + id</code>，真正干活的索引是纯 Java 的 <code>FlatVectorIndex</code>（内存 ArrayList + 暴力点积，Java 序列化落盘 <code>data/vector-index/index.vecidx</code>）。FAISS 和 Milvus 都没进依赖。</div>
+  <div class="flag"><code>KbProperties</code> 里有 <code>Milvus</code>、<code>Neo4j</code> 两个完整配置类，全仓库零引用。图谱实际存在 MySQL 的 <code>t_kb_doc_edge</code> 表里，靠 <code>GraphLinker</code> 增删查。</div>
+  <div class="flag"><code>KbRetrievalGateway</code> 注入了 <code>EmbeddingService</code>，但整个类里一次都没用过。真正调 embedding 的是 <code>SearchService</code>。</div>
+  <div class="flag"><code>PersonalKbController.similarDocs</code>（相似卡片推荐）绕过了 <code>SearchService</code>，直接 <code>embeddingService.searchSimilar(vec, topK+1)</code>。它只有裸向量相似度，没有可信度加权、没有图谱展开、没有 session 去重。同一份数据，两条检索路径，行为不一致。</div>
+
+  <h2>三个工程取舍</h2>
+  <ul>
+    <li><b>索引一致性靠兜底</b>：删文档时调 <code>removeVector</code>，但 <code>VectorIndexRebuildTask</code> 每天凌晨 3 点全量重建一次，专门清理漏删的僵尸 ID。</li>
+    <li><b>召回规模决定索引选型</b>：<code>FlatVectorIndex</code> 是 O(N) 暴力扫描，几万条以内没问题，上十万条就得换 HNSW 或真的上 Milvus。</li>
+    <li><b>没有查询改写</b>：query 直接拿去 embed，没有同义词扩展、没有 HyDE、没有多路召回融合。图谱是“事后补充”，不是并列的一路召回。</li>
+  </ul>
+  <p class="note">需要的话，这三层可以再拆开单独出图（向量层一张、图谱层一张），或者把检索链画成时序图。</p>
+</div>
+</body>
+</html>

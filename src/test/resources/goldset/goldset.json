@@ -1,0 +1,10 @@
+{
+  "_comment": "金标准集：人工标注文档该入库还是该过滤。label: admit=应入库 / dormant=应过滤。初始版本基于 2026-08-14 回灌评估初标，需人工复核调整。",
+  "samples": [
+    { "docId": 82,  "label": "admit" },
+    { "docId": 146, "label": "dormant" },
+    { "docId": 672, "label": "dormant" },
+    { "docId": 673, "label": "dormant" },
+    { "docId": 674, "label": "dormant" }
+  ]
+}

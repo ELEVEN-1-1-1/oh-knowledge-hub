@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伴生式研发知识中枢 v0.3 · 代码讲解版</title>
+<style>
+  :root {
+    --bg: #F8F4ED;
+    --card: #FCFAF5;
+    --ink: #3B3D3F;
+    --ink-2: #6B6F73;
+    --ink-3: #8E9196;
+    --accent: #537D96;
+    --line: rgba(122, 96, 88, 0.18);
+    --serif: 'EB Garamond', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+    --ui: system-ui, -apple-system, 'PingFang SC', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--serif); }
+  body { overflow: hidden; }
+
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .slide {
+    width: 1280px; height: 720px;
+    background: var(--bg);
+    position: relative;
+    padding: 56px 80px;
+    display: none;
+    flex-direction: column;
+    transform-origin: center center;
+  }
+  .slide.active { display: flex; }
+
+  .kicker {
+    font-family: var(--ui); font-size: 0.78rem; letter-spacing: 0.12em; color: var(--ink-3);
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; border-bottom: 0.5px solid var(--line); margin-bottom: 30px;
+  }
+  .page-no { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  h1 { font-size: 1.45rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1.3; margin-bottom: 14px; }
+  h1 .no { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); vertical-align: super; margin-right: 10px; }
+  .lead { font-size: 0.95rem; color: var(--ink-2); line-height: 1.65; margin-bottom: 16px; max-width: 62%; }
+
+  .code {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: 4px;
+    padding: 16px 22px;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .code .c { color: var(--ink-3); }
+  .code .k { color: var(--accent); }
+  .code .s { color: #8A6D4B; }
+  .code .f { color: var(--ink-2); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 0; }
+  .card { background: var(--card); border: 0.5px solid var(--line); border-radius: 6px; padding: 20px 24px; }
+  .card .t { font-weight: 500; font-size: 1rem; margin-bottom: 8px; }
+  .card .t .dot { color: var(--accent); margin-right: 8px; }
+  .card ul { list-style: none; }
+  .card li { font-size: 0.88rem; line-height: 1.65; color: var(--ink-2); padding-left: 13px; position: relative; }
+  .card li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
+
+  .flow { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; }
+  .flow .node { background: var(--card); border: 0.5px solid var(--line); border-radius: 6px; padding: 10px 16px; text-align: center; font-size: 0.88rem; }
+  .flow .node .en { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); display: block; margin-bottom: 3px; }
+  .flow .arrow { color: var(--ink-3); font-size: 1.1rem; padding: 0 8px; }
+
+  .stat-row { display: flex; gap: 28px; margin-bottom: 18px; }
+  .stat .v { font-family: var(--mono); font-size: 1.5rem; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 0.76rem; color: var(--ink-3); font-family: var(--ui); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th { text-align: left; font-weight: 500; color: var(--ink-2); padding: 8px 10px; border-bottom: 1px solid var(--line); font-family: var(--ui); font-size: 0.76rem; }
+  td { padding: 7px 10px; border-bottom: 0.5px solid rgba(122,96,88,0.12); }
+  tr:last-child td { border-bottom: none; }
+  td .mono { font-family: var(--mono); font-size: 0.78rem; }
+
+  .quote { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .quote .big { font-size: 1.45rem; line-height: 1.55; }
+  .quote .big em { font-style: normal; color: var(--accent); }
+  .quote .small { color: var(--ink-2); font-size: 0.95rem; line-height: 1.75; }
+  .cover { justify-content: center; }
+  .cover .title { font-size: 2.2rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.35; margin-bottom: 18px; }
+  .cover .tag { font-size: 1.05rem; color: var(--ink-2); margin-bottom: 40px; }
+  .cover .meta { font-family: var(--ui); font-size: 0.82rem; color: var(--ink-3); letter-spacing: 0.08em; }
+  .cover .rule { width: 64px; height: 2px; background: var(--accent); margin-bottom: 18px; }
+
+  .list-block { display: flex; flex-direction: column; gap: 12px; }
+  .list-block .item { display: flex; gap: 14px; align-items: baseline; }
+  .list-block .num { font-family: var(--mono); color: var(--accent); font-size: 0.9rem; min-width: 28px; }
+  .list-block .txt { font-size: 0.94rem; line-height: 1.6; }
+  .list-block .txt .h { font-weight: 500; }
+  .list-block .txt .d { color: var(--ink-2); font-size: 0.86rem; }
+
+  .foot { position: absolute; bottom: 26px; left: 80px; right: 80px; font-family: var(--ui); font-size: 0.72rem; color: var(--ink-3); border-top: 0.5px solid var(--line); padding-top: 10px; display: flex; justify-content: space-between; }
+
+  #hint { position: fixed; right: 18px; bottom: 18px; font-family: var(--ui); font-size: 0.72rem; color: var(--ink-3); background: var(--card); border: 0.5px solid var(--line); border-radius: 4px; padding: 5px 10px; opacity: 0.7; }
+  @media print {
+    body { overflow: visible; }
+    #stage { position: static; display: block; }
+    .slide { display: flex; page-break-after: always; margin: 0 auto; }
+    #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <section class="slide cover active">
+    <div class="kicker"><span>伴生式研发知识中枢 · CODE WALKTHROUGH</span><span class="page-no">01 / 14</span></div>
+    <div class="quote">
+      <div class="title">伴生式研发知识中枢<br>v0.3 · 代码讲解版</div>
+      <div class="rule"></div>
+      <div class="tag">每个特性，都有一行代码在支撑</div>
+      <div class="meta">Spring Boot 3.2 · Vue 3 · 本地 ONNX · 2026</div>
+    </div>
+    <div class="foot"><span>oh-knowledge-hub</span><span>结构 + AI，低成本高效</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>WHY</span><span class="page-no">02 / 14</span></div>
+    <h1><span class="no">02</span>研发知识，大多在产生的那一刻就流失了</h1>
+    <div class="two-col" style="margin-top:10px">
+      <div class="card"><div class="t"><span class="dot">●</span>散落</div><ul><li>对话、代码注释、评审会，知识产生即消失</li><li>一句关键决策，几小时后无迹可寻</li></ul></div>
+      <div class="card"><div class="t"><span class="dot">●</span>不可复用</div><ul><li>沉淀无分级，无法判断可信度</li><li>经验只存在于记得它的人脑子里</li></ul></div>
+    </div>
+    <div class="code" style="margin-top:18px"><span class="c">// 对话的最终归宿：先落库，再异步沉淀</span>
+<span class="k">private final</span> <span class="f">ConversationStore</span> conversationStore;   <span class="c">// 数据层</span>
+<span class="k">private final</span> <span class="f">ChatOrchestrator</span> chatOrchestrator;     <span class="c">// 编排层</span>
+<span class="k">private final</span> <span class="f">MemoryTrigger</span> memoryTrigger;           <span class="c">// 记忆层</span>
+<span class="c">// 一条消息进来，三层协作，职责互不重叠</span></div>
+    <div class="foot"><span>问题定义</span><span>对话即输入，知识即输出</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>PHILOSOPHY</span><span class="page-no">03 / 14</span></div>
+    <h1><span class="no">03</span>设计哲学：Controller 薄如蝉翼，逻辑在编排器</h1>
+    <div class="lead">LLM 只做两件事：理解语义、生成内容。其余全部结构化代码。这个哲学从第一行接口就能看出来。</div>
+    <div class="code"><span class="k">@PostMapping</span>(value = <span class="s">"/sessions/{id}/messages"</span>,
+             produces = MediaType.<span class="f">TEXT_EVENT_STREAM_VALUE</span>)  <span class="c">// SSE 流式</span>
+<span class="k">public</span> <span class="f">SseEmitter</span> streamMessage(@PathVariable Long id,
+                                 @RequestBody Map&lt;String, String&gt; body) {
+    Long userId = getCurrentUserId();          <span class="c">// 从 SecurityContext 取身份</span>
+    String content = body.get(<span class="s">"content"</span>);
+    log.info(<span class="s">"[PIPELINE] >>> 收到用户消息 sessionId={}"</span>, id);
+    <span class="k">return</span> chatOrchestrator.streamChat(id, userId, content, imageUrls);
+    <span class="c">// 接口只做三件事：拿身份、取参数、交给编排器。业务逻辑一行都没有。</span>
+}</div>
+    <div class="foot"><span>设计哲学</span><span>能写代码解决的，不调用模型</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>ARCHITECTURE</span><span class="page-no">04 / 14</span></div>
+    <h1><span class="no">04</span>整体架构：一个请求的三层协作</h1>
+    <div class="flow">
+      <div class="node"><span class="en">Vue 3</span>前端</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Controller</span>接口薄层</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Service</span>业务编排</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Mapper</span>MyBatis-Plus</div>
+    </div>
+    <div class="code" style="margin-top:16px"><span class="k">@RestController</span>
+<span class="k">@RequestMapping</span>(<span class="s">"/ai"</span>)                       <span class="c">// 路径前缀</span>
+<span class="k">public class</span> <span class="f">ChatController</span> {
+    <span class="k">private final</span> <span class="f">ConversationStore</span> conversationStore;   <span class="c">// 会话数据</span>
+    <span class="k">private final</span> <span class="f">ChatOrchestrator</span> chatOrchestrator;     <span class="c">// 对话编排</span>
+    <span class="k">private final</span> <span class="f">MemoryTrigger</span> memoryTrigger;           <span class="c">// 记忆触发</span>
+    <span class="c">// Lombok @RequiredArgsConstructor：构造器注入，容器自动装配</span>
+}
+<span class="c">// 依赖注入 = 谁需要什么就声明什么，容器负责给</span></div>
+    <div class="foot"><span>架构总览</span><span>Java 17 · Spring Boot 3.2.5 · 构造器注入</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>CORE MODEL</span><span class="page-no">05 / 14</span></div>
+    <h1><span class="no">05</span>双库分层：可信度不是口号，是一个 switch</h1>
+    <div class="lead">Karpathy 库装可执行能力，RAG 库装可参考知识。检索时按文档状态加权，分层直接写进代码。</div>
+    <div class="code"><span class="c">// SearchService：文档状态 → 检索权重 → 可信度等级</span>
+<span class="k">private double</span> getTrustWeight(String status) {
+    <span class="k">return switch</span> (status) {
+        <span class="k">case</span> <span class="s">"PUBLISHED"</span>  -&gt; 1.0;   <span class="c">// 已发布：全权重</span>
+        <span class="k">case</span> <span class="s">"DRAFT"</span>      -&gt; 0.5;   <span class="c">// 草稿：减半</span>
+        <span class="k">case</span> <span class="s">"DRAFT_LOW"</span>  -&gt; 0.2;   <span class="c">// 低可信：压到两成</span>
+        <span class="k">default</span>          -&gt; 0.3;
+    };
+}
+<span class="c">// 检索结果里，发布过的文档天然排前面。可信度分层 = 一个 switch。</span></div>
+    <div class="foot"><span>知识分层</span><span>能力与知识的边界，由审核分流决定</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>PIPELINE</span><span class="page-no">06 / 14</span></div>
+    <h1><span class="no">06</span>整编流水线：四行代码串起五个环节</h1>
+    <div class="flow">
+      <div class="node"><span class="en">Slicer</span>切分</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Extractor</span>提取</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Rewriter</span>改写</div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="en">Router</span>入库</div>
+    </div>
+    <div class="code" style="margin-top:14px"><span class="k">@Transactional</span>
+<span class="k">public int</span>[] runForMessage(Long messageId, Long userId) {
+    AiMessage msg = messageMapper.<span class="f">selectById</span>(messageId);       <span class="c">// 1 取消息</span>
+    List&lt;Slicer.Slice&gt; slices = slicer.<span class="f">slice</span>(List.of(msg));      <span class="c">// 2 长文切分</span>
+    List&lt;Extractor.ExtractedItem&gt; items = extractor.<span class="f">extract</span>(slices); <span class="c">// 3 LLM 结构化提取</span>
+    <span class="k">if</span> (items.isEmpty()) <span class="k">return new int</span>[]{0, 0};
+    List&lt;Rewriter.RewrittenItem&gt; rewritten = rewriter.<span class="f">rewrite</span>(items); <span class="c">// 4 改写独立可读</span>
+    <span class="k">return</span> confirmItems(rewritten, msg.getSessionId(), userId, <span class="k">true</span>, <span class="k">false</span>); <span class="c">// 5 入个人库</span>
+}</div>
+    <div class="foot"><span>整编流水线</span><span>LLM 只在提取与改写两个环节出现</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>ROUTING</span><span class="page-no">07 / 14</span></div>
+    <h1><span class="no">07</span>一条知识的进库之路：五道工序</h1>
+    <div class="code"><span class="c">// Router.routeToPersonal：一条知识从内存到资产</span>
+<span class="f">personalDocMapper</span>.<span class="f">insert</span>(doc);                          <span class="c">1 落 MySQL</span>
+<span class="k">float</span>[] vector = embeddingService.<span class="f">embed</span>(item.content());   <span class="c">2 本地向量化</span>
+<span class="f">embeddingService</span>.<span class="f">insertVector</span>(vector, doc.getId());        <span class="c">3 入向量索引</span>
+<span class="f">markdownVault</span>.<span class="f">mirrorToMinio</span>(path, item.content());          <span class="c">4 MinIO 镜像</span>
+<span class="f">graphLinker</span>.<span class="f">linkOnSave</span>(doc);                               <span class="c">5 图谱挂链</span>
+<span class="c">// 一次入库，业务库、向量库、对象存储、知识图谱四端同步。</span></div>
+    <div class="two-col" style="margin-top:16px">
+      <div class="card"><div class="t"><span class="dot">●</span>个人库</div><ul><li>status=PUBLISHED · 来源会话可追溯</li><li>默认分类「Crucible/原矿」</li></ul></div>
+      <div class="card"><div class="t"><span class="dot">●</span>同步产物</div><ul><li>向量索引 · MinIO 镜像 · 图谱边</li></ul></div>
+    </div>
+    <div class="foot"><span>入库路由</span><span>四端同步，一处更新</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>SEARCH</span><span class="page-no">08 / 14</span></div>
+    <h1><span class="no">08</span>统一检索引擎：向量 + 图谱 + 分数修正</h1>
+    <div class="code"><span class="c">// SearchService.search：三步召回，层层加权</span>
+<span class="c">// Step 1  向量检索，召回 top20，分数 &lt; 0.3 丢弃</span>
+<span class="k">float</span>[] vector = embeddingService.<span class="f">embed</span>(query);
+<span class="k">var</span> hits = embeddingService.<span class="f">searchSimilar</span>(vector, 20);
+
+<span class="c">// Step 2  可信度加权 × 个人数仓评分加成</span>
+score *= getTrustWeight(doc.getStatus());          <span class="c">// 1.0 / 0.5 / 0.2</span>
+score *= scoreBoost(metaMap.get(doc.getId()));     <span class="c">// 0.8 ~ 1.3</span>
+
+<span class="c">// Step 3  图谱展开：top5 的关联文档，按关系类型加权</span>
+score = sd.score * getRelationWeight(edge.getRelation());
+<span class="c">//         supersedes 0.9 &gt; references 0.7 &gt; part_of 0.6 &gt; related_to 0.4</span>
+<span class="c">// Step 4  同一会话去重，取 top10</span></div>
+    <div class="foot"><span>统一检索</span><span>KbRetrievalGateway 是唯一检索入口</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>ORCHESTRATION</span><span class="page-no">09 / 14</span></div>
+    <h1><span class="no">09</span>对话编排：一条消息的十步流水线</h1>
+    <div class="code"><span class="c">// ChatOrchestrator.streamChat：从收到消息到流式返回</span>
+<span class="c">1  取历史消息 → 2 用户消息入库 → 3 图片描述（lightModel）</span>
+<span class="c">4  首条自动命名 → 5 RAG 检索置顶 → 6 历史压缩（每 6 轮）</span>
+<span class="c">7  跨会话记忆注入 → 8 加载用户档案</span>
+<span class="c">9  工具调用（ToolAgent，每步发 thought 事件）</span>
+<span class="c">10 SSE 流式返回：reasoning 事件 + token 事件逐字推送</span>
+
+<span class="f">stream</span>.<span class="f">subscribe</span>(event -&gt; {
+    <span class="k">if</span> (<span class="s">"reasoning"</span>.equals(event.type())) {
+        emitter.<span class="f">send</span>(SseEmitter.event().name(<span class="s">"reasoning"</span>).data(event.text()));
+    } <span class="k">else</span> {
+        fullResponse.updateAndGet(s -&gt; s + event.text());
+        emitter.<span class="f">send</span>(SseEmitter.event().name(<span class="s">"token"</span>).data(event.text()));
+    }
+});</div>
+    <div class="foot"><span>对话编排</span><span>思考链与生成内容分离推送，前端可区分展示</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>MEMORY</span><span class="page-no">10 / 14</span></div>
+    <h1><span class="no">10</span>跨会话记忆：每五轮自动总结</h1>
+    <div class="code"><span class="k">@Async</span>                                    <span class="c">// 异步执行，不阻塞对话</span>
+<span class="k">public void</span> notifyTurn(Long sessionId, Long userId) {
+    <span class="k">int</span> count = conversationStore.<span class="f">incrementTurnCount</span>(sessionId);
+    <span class="k">if</span> (count % TURNS_PER_COMPILE == 0) {   <span class="c">// 每 5 轮触发</span>
+        rollingSummaryService.<span class="f">rollingSummary</span>(sessionId);    <span class="c">// 滚动摘要</span>
+        fileCompileService.<span class="f">compileTodayOnly</span>(userId);        <span class="c">// 编译今日记忆</span>
+    }
+}
+<span class="c">// 对话结束时也触发一次：notifySessionEnd</span>
+<span class="c">// 重启后补跑：recoverOnStartup 修复缺失摘要的会话</span></div>
+    <div class="lead" style="margin-top:14px; max-width:100%">摘要落成 memory.md，下次对话注入上下文。AI 记得你上周说过什么，但永远不用重述一遍。</div>
+    <div class="foot"><span>记忆系统</span><span>MemoryTickScheduler 定时触发每日完整任务</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>SECURITY</span><span class="page-no">11 / 14</span></div>
+    <h1><span class="no">11</span>JWT 无状态认证：过滤器里十行代码</h1>
+    <div class="code"><span class="c">// JwtAuthenticationFilter：每个请求的验章环节</span>
+<span class="f">String</span> authHeader = request.<span class="f">getHeader</span>(<span class="s">"Authorization"</span>);
+<span class="k">if</span> (authHeader != <span class="k">null</span> &amp;&amp; authHeader.<span class="f">startsWith</span>(<span class="s">"Bearer "</span>)) {
+    <span class="f">String</span> token = authHeader.substring(7);              <span class="c">// 去掉 "Bearer "</span>
+    <span class="k">if</span> (jwtUtil.<span class="f">validateToken</span>(token)) {                 <span class="c">// 验签 + 查过期</span>
+        Long userId = jwtUtil.<span class="f">getUserIdFromToken</span>(token);   <span class="c">// 取出用户 ID</span>
+        <span class="k">var</span> auth = <span class="k">new</span> <span class="f">UsernamePasswordAuthenticationToken</span>(
+                userId, <span class="k">null</span>, List.of());
+        SecurityContextHolder.<span class="f">getContext</span>().<span class="f">setAuthentication</span>(auth);
+        <span class="c">// 身份入箱，授权过滤器按规则放行</span>
+    }
+}</div>
+    <div class="lead" style="margin-top:14px; max-width:100%">Controller 里 <span class="k" style="font-family:var(--mono)">getCurrentUserId()</span> 就是从 SecurityContext 取这个 userId。认证与业务，在这里完成交接。</div>
+    <div class="foot"><span>安全实现</span><span>服务端零会话 · API Key AES 加密落库</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>STACK</span><span class="page-no">12 / 14</span></div>
+    <h1><span class="no">12</span>技术栈全景</h1>
+    <table>
+      <tr><th style="width:16%">层</th><th>选型</th><th style="width:36%">用途</th></tr>
+      <tr><td class="mono">后端</td><td>Spring Boot 3.2.5 · Java 17 · MyBatis-Plus</td><td>REST / SSE / 业务分层</td></tr>
+      <tr><td class="mono">前端</td><td>Vue 3 · Vite · Ant Design Vue · G6</td><td>对话 / 图谱可视化 / 工作区</td></tr>
+      <tr><td class="mono">AI</td><td>Claude / DeepSeek（可切换）</td><td>语义理解与内容生成 · ToolAgent 工具调用</td></tr>
+      <tr><td class="mono">向量</td><td>BGE-Small-ZH-v1.5 · ONNX Runtime（本地）</td><td>512 维本地向量化，数据不出本机</td></tr>
+      <tr><td class="mono">存储</td><td>MySQL · FAISS 索引 · Neo4j · MinIO</td><td>业务 / 向量 / 图谱 / 对象存储</td></tr>
+      <tr><td class="mono">安全</td><td>Spring Security · JWT · AES</td><td>无状态认证 · 密钥加密落库</td></tr>
+      <tr><td class="mono">扩展</td><td>健康同步 · TTS/Whisper · Wikidata · 评分优化</td><td>能力模块持续接入</td></tr>
+    </table>
+    <div class="foot"><span>技术栈</span><span>基础设施 Docker 一键编排</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker"><span>ROADMAP</span><span class="page-no">13 / 14</span></div>
+    <h1><span class="no">13</span>现状与路线图</h1>
+    <div class="two-col">
+      <div class="card">
+        <div class="t"><span class="dot">●</span>v0.3 已完成（代码实况）</div>
+        <ul>
+          <li>对话编排十步流水线 · SSE 流式</li>
+          <li>整编流水线：Slice → Extract → Rewrite → Route</li>
+          <li>统一检索引擎：向量 + 图谱 + 可信度加权</li>
+          <li>跨会话记忆 · JWT 无状态认证 · 本地向量化</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="t"><span class="dot">●</span>方向</div>
+        <ul>
+          <li>单用户演进为多工作区隔离回归</li>
+          <li>知识图谱关联评估（GNN）</li>
+          <li>视觉模型接入，多模态记忆</li>
+        </ul>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:18px; max-width:100%">让知识中枢成为研发过程本身的一部分，而不是事后补录的工具。结构决定下限，AI 决定上限。</p>
+    <div class="foot"><span>路线图</span><span>从被查询，走向主动伴随</span></div>
+  </section>
+
+  <section class="slide cover">
+    <div class="kicker"><span>Q &amp; A</span><span class="page-no">14 / 14</span></div>
+    <div class="quote">
+      <div class="title" style="font-size:1.8rem">结构决定下限，<br>AI 决定上限</div>
+      <div class="rule"></div>
+      <div class="tag">谢谢 · 欢迎交流</div>
+      <div class="meta">伴生式研发知识中枢 · oh-knowledge-hub</div>
+    </div>
+    <div class="foot"><span>THANK YOU</span><span>每一次对话都算数</span></div>
+  </section>
+
+</div>
+
+<div id="hint">← → 翻页 · F11 全屏</div>
+
+<script>
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var current = 0;
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    slides.forEach(function(el) { el.style.transform = 'scale(' + s + ')'; });
+  }
+  function go(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(el, i) { el.classList.toggle('active', i === current); });
+  }
+  window.addEventListener('resize', fit);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+  fit();
+  go(0);
+</script>
+</body>
+</html>
