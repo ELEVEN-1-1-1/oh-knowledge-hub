@@ -44,3 +44,8 @@ data/config/
 # Large binary model (download via download_model.py or copy from original)
 models/
 models/**
+
+# Frontend build artifacts
+oh-knowledge-hub-frontend/node_modules/
+oh-knowledge-hub-frontend/dist/
+oh-knowledge-hub-frontend/.vite/

@@ -26,7 +26,7 @@
 | AI | Claude / DeepSeek（双模切换）· 本地 ONNX 向量模型（BGE-Small-ZH-v1.5） |
 | 存储 | SQL Server · FAISS 向量索引 · Neo4j 图谱（可选）· MinIO 对象存储 |
 | 安全 | Spring Security · JWT · AES |
-| 前端 | Vue 3 · Vite · Ant Design Vue（独立仓库） |
+| 前端 | Vue 3 · Vite · Ant Design Vue（`oh-knowledge-hub-frontend/` 目录） |
 
 ## 快速启动
 
@@ -60,6 +60,14 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 - Swagger 原生: http://localhost:8080/api/v1/swagger-ui.html
 
 默认账号：`admin / admin123`（首次部署请修改）
+
+### 前端启动（可选）
+
+```bash
+cd oh-knowledge-hub-frontend
+npm install
+npm run dev   # http://localhost:5173，/api 代理到后端 8080
+```
 
 ## 项目结构
 

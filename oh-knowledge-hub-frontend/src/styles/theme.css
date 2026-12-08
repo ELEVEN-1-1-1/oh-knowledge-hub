@@ -1,0 +1,380 @@
+/* ===== 伴生式知识中枢 — Hanako 暖纸风格 ===== */
+/* 参考：Hanako "新暖纸"主题 — 纸本世界 + 5 档墨色 + 印章青蓝 */
+
+:root {
+  /* ─── 纸面 ─── */
+  --bg-page:         #F5EFE4;              /* 宣纸主面 */
+  --bg-card:         #FBF7EE;              /* 浮起卡片，落光更亮 */
+  --bg-glass:        rgba(251, 247, 238, 0.92);
+  --bg-hover:        #EFE8DB;              /* hover 稍深 */
+  --bg-muted:        #F0EBE0;              /* 更低一层 */
+
+  /* ─── 侧边栏 ─── */
+  --sidebar-bg:      #EFE8DB;
+  --sidebar-text:    #4A433C;              /* 二级墨色 */
+  --sidebar-active-bg:  rgba(83, 125, 150, 0.08);
+  --sidebar-active-text: #537D96;          /* 印章青蓝 */
+  --sidebar-width:   220px;
+  --sidebar-collapsed-width: 64px;
+
+  /* ─── 墨 5 档 ─── */
+  --text-primary:    #2A2622;              /* 浓墨 */
+  --text-secondary:  #4A433C;              /* 二级 */
+  --text-muted:      #6B6158;              /* 三级 caption */
+  /* ink-4 #8F867B / ink-5 #B8B0A3 留待后续 */
+
+  /* ─── 印章青蓝（唯一 accent）─── */
+  --primary:         #537D96;
+  --primary-light:   #7B9EB5;
+  --primary-dark:    #3F6179;
+  --primary-hover:   #456A80;
+  --primary-bg:      rgba(83, 125, 150, 0.08);
+  --primary-rgb:     83, 125, 150;
+
+  /* ─── 分割线（结构骨干）─── */
+  --border-color:    #D8CFBE;              /* 主分割 */
+  --border-muted:    rgba(216, 207, 190, 0.4);
+  --border-width:    0.5px;                /* 0.5px hairline */
+
+  /* ─── 圆角（极方，纸本感）─── */
+  --border-radius-sm: 2px;
+  --border-radius-md: 3px;
+  --border-radius-lg: 4px;
+  --border-radius-xl: 6px;
+
+  /* ─── 阴影（几乎无）─── */
+  --shadow-sm:       rgba(42, 38, 34, 0.03);
+  --shadow-md:       rgba(42, 38, 34, 0.06);
+  --shadow-lg:       rgba(42, 38, 34, 0.10);
+
+  /* ─── 语义色（墨染，极克制）─── */
+  --color-success:   #4A6B4A;              /* 墨绿 */
+  --color-success-bg:  rgba(74, 107, 74, 0.08);
+  --color-warning:   #8B6C2F;              /* 赭石 */
+  --color-warning-bg:  rgba(139, 108, 47, 0.08);
+  --color-error:     #8B2C1F;              /* 深朱 */
+  --color-error-bg:    rgba(139, 44, 31, 0.08);
+
+  /* ─── 排版 ─── */
+  --font-family:     -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:       'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --text-xs:         12px;
+  --text-sm:         13px;
+  --text-base:       14px;
+  --text-lg:         16px;
+  --text-xl:         20px;
+  --text-2xl:        24px;
+
+  /* ─── 间距（4n 网格）─── */
+  --space-xxs:       4px;
+  --space-xs:        8px;
+  --space-sm:        12px;
+  --space-md:        16px;
+  --space-lg:        24px;
+  --space-xl:        32px;
+  --space-2xl:       48px;
+  --space-3xl:       64px;
+
+  /* ─── 过渡 ─── */
+  --transition-fast: all 150ms ease;
+  --transition:      all 200ms ease;
+
+  /* ─── 布局 ─── */
+  --content-max-width: 1200px;
+  --content-narrow:    800px;
+}
+
+/* ===== 全局重置 ===== */
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Ant Design 样式覆盖 ===== */
+
+/* --- 按钮 --- */
+.ant-btn {
+  border-radius: var(--border-radius-sm) !important;
+  transition: var(--transition-fast) !important;
+  font-weight: 500 !important;
+  height: 32px;
+  padding: 4px 16px;
+  line-height: 22px;
+  box-shadow: none !important;
+  font-size: var(--text-sm);
+  border-width: var(--border-width);
+}
+
+.ant-btn-default:not(.ant-btn-dangerous) {
+  background: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+.ant-btn-default:not(.ant-btn-dangerous):hover {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+.ant-btn-primary {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+.ant-btn-primary:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+
+.ant-btn-ghost:not(.ant-btn-dangerous) {
+  background: transparent !important;
+  border: var(--border-width) dashed var(--border-color) !important;
+  color: var(--text-secondary) !important;
+}
+.ant-btn-ghost:not(.ant-btn-dangerous):hover {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+.ant-btn-dangerous {
+  color: var(--color-error) !important;
+  border-color: transparent !important;
+}
+.ant-btn-dangerous:hover {
+  color: var(--color-error) !important;
+  background: var(--color-error-bg) !important;
+  border-color: transparent !important;
+}
+
+.ant-btn-sm {
+  height: 26px;
+  padding: 0 10px;
+  font-size: var(--text-xs);
+}
+
+.ant-btn-text {
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+}
+.ant-btn-text:hover {
+  color: var(--primary) !important;
+  background: var(--primary-bg) !important;
+}
+
+/* --- 卡片 --- */
+.ant-card {
+  border-radius: var(--border-radius-md) !important;
+  border: var(--border-width) solid var(--border-color) !important;
+  box-shadow: none !important;
+  background: var(--bg-card) !important;
+}
+.ant-card-small .ant-card-head {
+  border-bottom: var(--border-width) solid var(--border-color) !important;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.ant-card-small .ant-card-body {
+  padding: var(--space-md);
+}
+
+/* --- 输入框 --- */
+.ant-input, .ant-input-affix-wrapper {
+  border-radius: var(--border-radius-sm) !important;
+  border-color: var(--border-color) !important;
+  background: var(--bg-card) !important;
+  border-width: var(--border-width);
+  transition: var(--transition-fast) !important;
+  padding: 4px 12px;
+  font-size: var(--text-sm);
+}
+.ant-input:hover, .ant-input-affix-wrapper:hover {
+  border-color: var(--border-color) !important;
+}
+.ant-input:focus, .ant-input-affix-wrapper-focused {
+  border-color: var(--primary) !important;
+  box-shadow: none !important;
+}
+.ant-input::placeholder {
+  color: #8F867B !important;
+}
+
+/* --- 选择器 --- */
+.ant-select-selector {
+  border-radius: var(--border-radius-sm) !important;
+  border-color: var(--border-color) !important;
+  border-width: var(--border-width) !important;
+  box-shadow: none !important;
+}
+.ant-select-focused .ant-select-selector {
+  border-color: var(--primary) !important;
+  box-shadow: none !important;
+}
+
+/* --- 标签 --- */
+.ant-tag {
+  border-radius: var(--border-radius-sm) !important;
+  padding: 0 8px !important;
+  line-height: 22px !important;
+  font-size: var(--text-xs) !important;
+  border: var(--border-width) solid transparent !important;
+  margin-right: 4px;
+}
+
+/* --- 弹窗 --- */
+.ant-modal-content {
+  border-radius: var(--border-radius-lg) !important;
+  box-shadow: none !important;
+  border: var(--border-width) solid var(--border-color);
+}
+.ant-modal-header {
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0 !important;
+  border-bottom: var(--border-width) solid var(--border-color);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-card);
+}
+.ant-modal-body {
+  padding: var(--space-lg);
+}
+.ant-modal-footer {
+  border-top: var(--border-width) solid var(--border-color);
+  padding: var(--space-sm) var(--space-lg);
+}
+
+/* --- 空状态 --- */
+.ant-empty {
+  margin: var(--space-2xl) 0 !important;
+}
+.ant-empty-description {
+  color: var(--text-muted) !important;
+  font-size: var(--text-base) !important;
+}
+
+/* --- 消息提示 --- */
+.ant-message-notice-content {
+  border-radius: var(--border-radius-sm) !important;
+  box-shadow: none !important;
+  font-size: var(--text-base) !important;
+  border: var(--border-width) solid var(--border-color);
+}
+
+/* --- 列表 --- */
+.ant-list-item {
+  border-radius: var(--border-radius-sm) !important;
+  transition: var(--transition-fast) !important;
+  padding: 10px 12px !important;
+  margin: 2px 0 !important;
+  border-bottom: none !important;
+}
+.ant-list-item:hover {
+  background: var(--bg-hover) !important;
+}
+.ant-list-item-meta-title {
+  font-size: var(--text-base) !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 2px !important;
+}
+.ant-list-item-meta-description {
+  font-size: var(--text-sm) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* --- 徽标 Badge --- */
+.ant-badge-count {
+  box-shadow: none !important;
+  font-size: 11px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  line-height: 18px !important;
+  background: var(--primary) !important;
+}
+
+/* --- 下拉菜单 --- */
+.ant-dropdown-menu {
+  border-radius: var(--border-radius-md) !important;
+  box-shadow: none !important;
+  border: var(--border-width) solid var(--border-color);
+  background: var(--bg-card);
+}
+.ant-dropdown-menu-item {
+  font-size: var(--text-sm);
+}
+
+/* --- Spin --- */
+.ant-spin-dot-item {
+  background-color: var(--primary) !important;
+}
+
+/* --- Switch --- */
+.ant-switch-checked {
+  background-color: var(--primary) !important;
+}
+
+/* --- Table --- */
+.ant-table {
+  font-size: var(--text-base) !important;
+}
+.ant-table-thead > tr > th {
+  background: var(--bg-muted) !important;
+  font-weight: 600 !important;
+  font-size: var(--text-sm) !important;
+  color: var(--text-secondary) !important;
+  border-bottom: var(--border-width) solid var(--border-color) !important;
+}
+.ant-table-tbody > tr > td {
+  border-bottom: var(--border-width) solid var(--border-muted) !important;
+}
+.ant-table-tbody > tr:hover > td {
+  background: var(--bg-hover) !important;
+}
+
+/* --- Tabs --- */
+.ant-tabs-tab {
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  padding: 8px 0 !important;
+  margin-right: 24px !important;
+  transition: var(--transition-fast) !important;
+}
+.ant-tabs-tab-active {
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+.ant-tabs-ink-bar {
+  background: var(--primary) !important;
+}
+.ant-tabs-tab:hover {
+  color: var(--primary) !important;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4BBA8;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A89D87;
+}
+
+/* ===== 通用工具类 ===== */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-sm { font-size: var(--text-sm); }
+.text-xs { font-size: var(--text-xs); }
+.font-mono { font-family: var(--font-mono); }
